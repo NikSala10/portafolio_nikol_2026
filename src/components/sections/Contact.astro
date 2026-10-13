@@ -1,0 +1,97 @@
+---
+import SplitText from "../SplitText.astro";
+import { social } from "../../data/links";
+
+// Figma: "Let's work together." (513:1560) — 1440 × 859
+---
+
+<section id="contacto" class="artboard h-[859px] overflow-hidden bg-paper" data-node-id="513:1560">
+  <!-- Capa_1: patrón de fondo -->
+  <div class="absolute top-[-42px] left-[-161px] flex h-[3260.811px] w-[5775px] items-center justify-center">
+    <img
+      src="/assets/contact/pattern.svg"
+      alt=""
+      class="h-[5775px] w-[3260.811px] max-w-none shrink-0 rotate-90 opacity-37"
+    />
+  </div>
+
+  <!-- Franja superior -->
+  <div class="absolute top-0 left-0 h-[59px] w-[1440px] -scale-y-100 overflow-clip bg-sky">
+    <div class="absolute top-[-82px] left-0 flex h-[813px] w-[1440px] items-center justify-center">
+      <img src="/assets/contact/pattern-band.svg" alt="" class="h-[1440px] w-[813px] max-w-none shrink-0 rotate-90" />
+    </div>
+  </div>
+
+  <!-- Cuaderno abierto -->
+  <div class="absolute top-[-3px] left-[-486px] flex h-[1086.296px] w-[1266.396px] items-center justify-center">
+    <div class="relative h-[801px] w-[1076px] shrink-0 rotate-[17.41deg] overflow-hidden">
+      <img
+        src="/assets/contact/notebook.webp"
+        alt=""
+        class="absolute top-[-21.45%] left-[-28.5%] h-[141.29%] w-[157.54%] max-w-none"
+      />
+    </div>
+  </div>
+
+  <!-- Tarjeta CTA: toda la tarjeta se levanta al pasar el mouse -->
+  <div data-reveal class="pointer-events-none absolute inset-0">
+    <div
+      class="absolute inset-0 origin-[1087px_465px] transition-[translate,rotate] duration-700 ease-spring has-[.cta-hit:hover]:-translate-y-3 has-[.cta-hit:hover]:rotate-1"
+    >
+      <img
+        src="/assets/contact/card.svg"
+        alt=""
+        width="531"
+        height="594"
+        class="cta-hit pointer-events-auto absolute top-[168.97px] left-[822px] max-w-none"
+      />
+      <h2 class="m-0 font-normal text-white">
+        <span data-reveal style="--d: 150ms" class="absolute top-[289px] left-[884px] w-[396px] font-montserrat text-[32px] leading-normal whitespace-nowrap">Transformemos ideas en</span>
+        <span data-reveal style="--d: 300ms" class="absolute top-[317px] left-[893px] w-[378px] font-nelphim text-[48px] leading-normal whitespace-nowrap">experiencias que</span>
+        <span class="cta-hit pointer-events-auto absolute top-[357px] left-[888px] w-[388px] font-borscha text-[80px] leading-normal font-bold whitespace-nowrap">
+          <SplitText text="conecten." delay={450} step={55} />
+        </span>
+      </h2>
+      <a
+        href={`mailto:${social.email}`}
+        class="cta-hit pointer-events-auto absolute top-[589px] left-[900px] w-[364px] text-center font-montserrat text-[32px] leading-normal font-bold text-white no-underline"
+      >
+        <span
+          class="bg-[linear-gradient(white,white)] bg-[length:0%_3px] bg-bottom bg-no-repeat box-decoration-clone transition-[background-size] duration-500 ease-out-expo hover:bg-[length:100%_3px]"
+        >
+          ¿Qué podemos construir juntos?
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <img src="/assets/shared/star-pin.png" alt="" data-reveal="pop" style="--d: 500ms" class="absolute top-[142px] left-[1209.02px] h-[130px] w-[127px] max-w-none object-cover hover:animate-wiggle" />
+
+  <!-- 05: papel con cinta -->
+  <div data-reveal style="--d: 100ms" class="absolute top-[218.55px] left-[56.3px] flex h-[548.9px] w-[544.32px] items-center justify-center">
+    <img src="/assets/contact/tape-paper.png" alt="" class="h-[427px] w-[419px] max-w-none shrink-0 rotate-[-21.02deg] object-cover" />
+  </div>
+
+  <!-- 09: papel cuadriculado -->
+  <div data-reveal class="absolute top-[107.67px] left-[-145.85px] flex h-[852.666px] w-[928.701px] items-center justify-center">
+    <img src="/assets/shared/grid-paper.png" alt="" class="h-[594px] w-[749px] max-w-none shrink-0 rotate-[24.7deg] object-cover" />
+  </div>
+
+  <!-- Foto de Nikol -->
+  <div data-reveal style="--d: 200ms" class="absolute top-[153.73px] left-[-69.55px] flex h-[840.6px] w-[760.6px] items-center justify-center">
+    <div class="relative h-[710.2px] w-[597.1px] shrink-0 rotate-[15.01deg] overflow-hidden transition-[scale,translate] duration-700 ease-spring hover:-translate-y-2 hover:scale-[1.03]">
+      <img
+        src="/assets/contact/nikol.webp"
+        alt="Nikol Salamanca sosteniendo una cámara y un portátil"
+        class="absolute top-[-51.99%] left-[-23.97%] h-[243.44%] w-[162.88%] max-w-none"
+      />
+    </div>
+  </div>
+  <img src="/assets/shared/star-teal.png" alt="" class="pointer-events-none absolute top-[288.02px] left-[276.05px] h-[112.01px] w-[103.97px] max-w-none animate-float object-cover" />
+  <img src="/assets/shared/star-pin.png" alt="" class="pointer-events-none absolute top-[442.99px] left-[271.01px] h-[130.05px] w-[127px] max-w-none animate-float-slow object-cover" />
+
+  <!-- Flor -->
+  <div data-reveal="pop" style="--d: 400ms" class="absolute top-[129px] left-[482px] flex h-[431.135px] w-[428.143px] items-center justify-center">
+    <img src="/assets/contact/flower.png" alt="" class="h-[360px] w-[356px] max-w-none shrink-0 rotate-[13.06deg] animate-spin-slow object-cover transition-[scale] duration-500 ease-spring hover:scale-110" />
+  </div>
+</section>

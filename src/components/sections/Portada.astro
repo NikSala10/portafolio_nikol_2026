@@ -1,0 +1,77 @@
+---
+import SplitText from "../SplitText.astro";
+
+// Figma: "Portada" (420:41) — 1440 × 564
+// El lanyard que cruza esta sección vive en About.astro (se pinta encima).
+---
+
+<section id="inicio" class="artboard h-[564px] overflow-hidden bg-paper" data-node-id="420:41">
+  <!-- Vector 104 (fuera del frame en el diseño, queda recortado) -->
+  <img
+    src="/assets/portada/vector-104.svg"
+    alt=""
+    width="966.792"
+    height="245.809"
+    class="absolute top-[611.54px] left-[474.67px] max-w-none"
+  />
+
+  <!-- Blobs difuminados -->
+  <img
+    src="/assets/portada/blob-blue.svg"
+    alt=""
+    width="786.82"
+    height="786.82"
+    class="absolute top-[-292.63px] left-[1037.5px] max-w-none animate-drift"
+  />
+  <img
+    src="/assets/portada/blob-green.svg"
+    alt=""
+    width="589.348"
+    height="589.348"
+    class="absolute top-[260.28px] left-[-204.64px] max-w-none animate-drift [animation-delay:-6s]"
+  />
+
+  <!-- Logotipo "portafolio" -->
+  <h1 class="m-0 font-normal">
+    <span class="sr-only">portafolio</span>
+    <span
+      aria-hidden="true"
+      class="absolute top-[221.93px] left-[315px] font-borscha text-[154.374px] leading-normal font-bold whitespace-nowrap text-black"
+    >
+      <SplitText text="porta" delay={150} step={60} />
+    </span>
+    <span
+      aria-hidden="true"
+      class="absolute top-[221.93px] left-[794.87px] font-borscha text-[154.374px] leading-normal font-bold whitespace-nowrap text-black"
+    >
+      <SplitText text="olio" delay={650} step={60} />
+    </span>
+    <span
+      aria-hidden="true"
+      class="logo-f absolute top-[145px] left-[727.72px] font-oleo text-[231.562px] leading-normal whitespace-nowrap text-brand"
+      >f</span
+    >
+  </h1>
+
+  <!-- Trazo con pluma: se "dibuja" de izquierda a derecha -->
+  <img
+    src="/assets/portada/pen-path.svg"
+    alt=""
+    width="272.144"
+    height="77.1249"
+    data-reveal="draw"
+    style="--d: 1300ms"
+    class="absolute top-[176.98px] left-[853.06px] max-w-none"
+  />
+
+  <!-- Cursor -->
+  <div data-reveal="pop" style="--d: 1700ms" class="absolute top-[409.97px] left-[413px]">
+    <img
+      src="/assets/portada/cursor.svg"
+      alt=""
+      width="44.9679"
+      height="50.8079"
+      class="logo-cursor block max-w-none"
+    />
+  </div>
+</section>

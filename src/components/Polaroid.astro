@@ -1,0 +1,78 @@
+---
+import { projectLinks } from "../data/links";
+
+/**
+ * Polaroid exportada desde Figma (@2x, ya rotada y con sombra).
+ * `box` es el bounding box del nodo en Figma; la imagen exportada incluye
+ * el margen de la sombra, así que se centra sobre ese box.
+ *
+ * El contenedor es el que mueve scripts/polaroid-drop.ts y la imagen la que
+ * reacciona al hover, para que ambas transformaciones no se pisen.
+ * Si el proyecto tiene enlace (data/links.ts), el contenedor es un <a>.
+ */
+interface Props {
+  src: string;
+  alt: string;
+  /** [left, top, width, height] del nodo en px del lienzo */
+  box: [number, number, number, number];
+  /** Tamaño en px de la exportación @2x */
+  natural: [number, number];
+  /** "peek": se asoma (dentro de la carpeta) · "lift": se levanta al frente */
+  hover?: "peek" | "lift";
+  /**
+   * Papel en la caída: "fan" = foto dentro de la carpeta, "drop" = foto del
+   * collage, "ghost" = foto oculta dentro de la carpeta (sin versión en el abanico).
+   */
+  role?: "fan" | "drop" | "ghost";
+  /** Identificador del proyecto, enlaza la foto de la carpeta con la del collage */
+  id?: string;
+  /** Rotación con la que viene "horneada" la exportación (grados) */
+  rot?: number;
+}
+
+const { src, alt, box, natural, hover = "lift", role, id, rot } = Astro.props;
+const [left, top, w, h] = box;
+const width = natural[0] / 2;
+const height = natural[1] / 2;
+const x = left + w / 2 - width / 2;
+const y = top + h / 2 - height / 2;
+
+// La foto oculta dentro de la carpeta no es interactiva
+const href = role !== "ghost" && id ? projectLinks[id] : undefined;
+const Tag = href ? "a" : "div";
+---
+
+<Tag
+  href={href}
+  target={href ? "_blank" : undefined}
+  rel={href ? "noopener noreferrer" : undefined}
+  class:list={[
+    "group absolute block",
+    hover === "lift" && "hover:z-20 focus-visible:z-20",
+    href && "cursor-pointer rounded-[6px] outline-offset-4 focus-visible:outline-3 focus-visible:outline-brand",
+    role === "ghost" && "opacity-0",
+  ]}
+  style={`left: ${x.toFixed(2)}px; top: ${y.toFixed(2)}px; width: ${width}px; height: ${height}px`}
+  data-drop={role === "drop" ? "" : undefined}
+  data-fan={role === "fan" || role === "ghost" ? "" : undefined}
+  data-id={id}
+  data-rot={rot}
+  data-cx={role ? (left + w / 2).toFixed(2) : undefined}
+  data-cy={role ? (top + h / 2).toFixed(2) : undefined}
+  data-h={role ? height.toFixed(2) : undefined}
+>
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading="lazy"
+    decoding="async"
+    class:list={[
+      "block size-full max-w-none transition-[translate,scale,rotate] duration-500 ease-spring",
+      hover === "peek" && "group-hover:-translate-y-6 group-hover:-rotate-2 group-focus-visible:-translate-y-6",
+      hover === "lift" &&
+        "group-hover:-translate-y-3 group-hover:scale-[1.06] group-hover:-rotate-2 group-focus-visible:-translate-y-3 group-focus-visible:scale-[1.06]",
+    ]}
+  />
+</Tag>

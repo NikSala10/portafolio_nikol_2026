@@ -1,0 +1,105 @@
+---
+import SplitText from "../SplitText.astro";
+
+// Figma: "What I bring" (422:1539) — 1440 × 859
+
+const toolbarRight = ["tb-1", "tb-2", "tb-3", "tb-4"];
+const toolbarLeft = ["tb-5", "tb-6"];
+
+// Pin de estrella que sujeta cada tarjeta (las tarjetas traen el texto en la imagen)
+const pin = "/assets/shared/star-pin.png";
+---
+
+<section id="servicios" class="artboard h-[859px] overflow-hidden bg-paper" data-node-id="422:1539">
+  <img
+    src="/assets/bring/blob-purple.svg"
+    alt=""
+    width="571.269"
+    height="571.269"
+    class="absolute top-[-396.64px] left-[1083.36px] max-w-none"
+  />
+
+  <!-- Ventana de navegador -->
+  <div data-reveal class="absolute top-[48px] left-[168px] h-[752px] w-[1104px] overflow-clip rounded-[12px] bg-[#fff6ed] shadow-[5px_4px_14.8px_0px_rgba(0,0,0,0.25)]">
+    <div class="absolute inset-[42px_0_0_0] bg-[#f6f5f3]"></div>
+    <div class="absolute top-[488px] left-[874px] flex size-[106.764px] items-center justify-center">
+      <img src="/assets/bring/star-teal.svg" alt="" class="size-[89.762px] max-w-none shrink-0 rotate-[12.25deg] animate-spin-slow" />
+    </div>
+    <div class="absolute top-[507px] left-[135px] flex size-[106.764px] items-center justify-center">
+      <img src="/assets/bring/star-orange.svg" alt="" class="size-[89.762px] max-w-none shrink-0 rotate-[12.25deg] animate-spin-slow" />
+    </div>
+  </div>
+
+  <!-- Barra de Safari -->
+  <div
+    data-reveal
+    class="absolute top-[47px] left-[168px] h-[46px] w-[1104px] rounded-t-[12px] bg-[#f6f5f3] shadow-[inset_0px_-0.5px_0px_0px_rgba(0,0,0,0.05)] drop-shadow-[0px_0.5px_0px_rgba(0,0,0,0.15)]"
+    aria-hidden="true"
+  >
+    <div class="absolute top-[12px] right-[12px] flex items-center gap-[8px] overflow-clip">
+      {toolbarRight.map((n) => <img src={`/assets/bring/${n}.svg`} alt="" class="h-[28px] w-[33px] shrink-0" />)}
+    </div>
+    <div class="absolute top-[12px] left-[134px] flex items-center overflow-clip">
+      {toolbarLeft.map((n) => <img src={`/assets/bring/${n}.svg`} alt="" class="h-[28px] w-[33px] shrink-0" />)}
+    </div>
+    <img src="/assets/bring/tb-7.svg" alt="" class="absolute top-[12px] left-[92px] h-[28px] w-[33px]" />
+    <img src="/assets/bring/traffic-lights.svg" alt="" class="absolute top-[20px] left-[21px] h-[12px] w-[52px]" />
+    <div class="absolute top-[12px] right-[26.56%] left-[26.56%] h-[28px] overflow-clip">
+      <img src="/assets/bring/tb-8.svg" alt="" class="absolute top-0 left-0 h-[28px] w-[33px]" />
+      <div class="absolute top-0 right-[41.5px] left-[42px] h-[28px] rounded-[6px] bg-black/5">
+        <div class="absolute top-1/2 left-1/2 flex -translate-1/2 items-center gap-[6px] overflow-clip">
+          <img src="/assets/bring/lock.svg" alt="" class="h-[11.432px] w-[7.828px] shrink-0" />
+          <span class="font-['SF_Pro_Text',-apple-system,BlinkMacSystemFont,'Segoe_UI',sans-serif] text-[13px] leading-normal tracking-[-0.052px] whitespace-nowrap text-[#4c4c4c]">
+            figma.com
+          </span>
+        </div>
+        <img src="/assets/bring/reload.svg" alt="" class="absolute top-[calc(50%+0.07px)] right-[6.33px] h-[12.615px] w-[10.354px] -translate-y-1/2" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Textura de papel -->
+  <div class="absolute top-[88px] left-[168px] h-[724px] w-[1104px] overflow-hidden rounded-[12px] opacity-35 mix-blend-multiply">
+    <img src="/assets/bring/paper.webp" alt="" class="absolute top-0 left-[-1.27%] h-[154.42%] w-[101.27%] max-w-none" />
+  </div>
+
+  <!-- Tarjetas -->
+  <div data-reveal="pop" style="--d: 0ms" class="absolute top-[234px] left-[233px] flex h-[343.087px] w-[402.579px] items-center justify-center">
+    <img src="/assets/bring/card-01.png" alt="01. UX/UI Design" class="h-[268px] w-[349px] max-w-none shrink-0 rotate-[-13.71deg] object-cover transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" />
+  </div>
+  <div data-reveal="pop" style="--d: 300ms" class="absolute top-[476px] left-[385px]">
+    <img src="/assets/bring/card-04.png" alt="04. Motion Graphics" class="block h-[304px] w-[385px] max-w-none object-cover transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" />
+  </div>
+  <div data-reveal="pop" style="--d: 150ms" class="absolute top-[246.19px] left-[562.89px] flex h-[319.623px] w-[397.213px] items-center justify-center">
+    <img src="/assets/bring/card-02.png" alt="02. Frontend Development" class="h-[304px] w-[385px] max-w-none shrink-0 rotate-[-2.36deg] object-cover transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" />
+  </div>
+  <div class="absolute top-[252.71px] left-[662.81px] flex h-[135.128px] w-[132.255px] items-center justify-center">
+    <img src={pin} alt="" data-reveal="pop" style="--d: 810ms" class="hover:animate-wiggle h-[130px] w-[127px] max-w-none shrink-0 rotate-[-2.36deg] object-cover" />
+  </div>
+  <img src={pin} alt="" data-reveal="pop" style="--d: 920ms" class="hover:animate-wiggle absolute top-[260px] left-[344px] h-[130px] w-[127px] max-w-none object-cover" />
+  <div data-reveal="pop" style="--d: 450ms" class="absolute top-[421.53px] left-[658.95px] flex h-[412.934px] w-[463.091px] items-center justify-center">
+    <img src="/assets/bring/card-05.png" alt="05. Interactive Design" class="h-[304px] w-[385px] max-w-none shrink-0 rotate-[-19.03deg] object-cover transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" />
+  </div>
+  <img src={pin} alt="" data-reveal="pop" style="--d: 1030ms" class="hover:animate-wiggle absolute top-[477px] left-[496px] h-[130px] w-[127px] max-w-none object-cover" />
+  <img src={pin} alt="" data-reveal="pop" style="--d: 1140ms" class="hover:animate-wiggle absolute top-[477px] left-[786px] h-[130px] w-[127px] max-w-none object-cover" />
+
+  <!-- Título -->
+  <div data-reveal class="absolute top-[116px] left-[588px] h-[65px] w-[264px] rounded-[26.066px] bg-white/20"></div>
+  <h2 class="m-0 font-normal">
+    <span data-reveal style="--d: 100ms" class="absolute top-[122px] left-[646px] font-nelphim text-[42.897px] leading-normal whitespace-nowrap text-brand">What I</span>
+    <span class="absolute top-[173px] left-[595px] font-borscha text-[96px] leading-normal font-bold whitespace-nowrap text-brand"><SplitText text="Bring" delay={250} step={70} /></span>
+  </h2>
+
+  <div data-reveal="pop" style="--d: 600ms" class="absolute top-[207px] left-[842px] flex h-[398.288px] w-[453.843px] items-center justify-center">
+    <img src="/assets/bring/card-03.png" alt="03. Video Editing" class="h-[304px] w-[385px] max-w-none shrink-0 rotate-[15.99deg] object-cover transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" />
+  </div>
+  <img src={pin} alt="" data-reveal="pop" style="--d: 1250ms" class="hover:animate-wiggle absolute top-[249px] left-[1032px] h-[130px] w-[127px] max-w-none object-cover" />
+
+  <img
+    src="/assets/bring/cursor.svg"
+    alt=""
+    width="51.6751"
+    height="51.6751"
+    class="absolute top-[192.83px] left-[865.25px] max-w-none animate-float"
+  />
+</section>

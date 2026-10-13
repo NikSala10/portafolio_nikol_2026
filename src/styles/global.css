@@ -1,0 +1,276 @@
+@import "tailwindcss";
+@import "@fontsource/montserrat/400.css";
+@import "@fontsource/montserrat/600.css";
+@import "@fontsource/montserrat/700.css";
+@import "@fontsource/oleo-script-swash-caps/400.css";
+
+/*
+ * Fuentes display del diseño (no están en Google Fonts), en /public/fonts.
+ * - Borscha Bold (Glyphminds Studios / graphicted.com): versión demo, solo uso
+ *   personal; no incluye tildes ni ñ, que caen a Montserrat Bold.
+ * - Nelphim (Unblast): uso personal y comercial.
+ */
+@font-face {
+  font-family: "Borscha";
+  src: url("/fonts/Borscha-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nelphim";
+  src: url("/fonts/Nelphim-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-brand: #0074e5;
+  --color-paper: #f1f1f1;
+  --color-sky: #86b6f0;
+
+  --font-borscha: "Borscha", "Montserrat", sans-serif;
+  --font-nelphim: "Nelphim", Georgia, serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-oleo: "Oleo Script Swash Caps", cursive;
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-drift: drift 16s ease-in-out infinite;
+  --animate-spin-slow: turn 30s linear infinite;
+  --animate-wiggle: wiggle 0.7s ease-in-out;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -12px, 0);
+    }
+  }
+
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    33% {
+      transform: translate3d(40px, -30px, 0) scale(1.08);
+    }
+    66% {
+      transform: translate3d(-30px, 25px, 0) scale(0.95);
+    }
+  }
+
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    20% {
+      transform: rotate(-14deg);
+    }
+    40% {
+      transform: rotate(10deg);
+    }
+    60% {
+      transform: rotate(-6deg);
+    }
+    80% {
+      transform: rotate(3deg);
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    font-family: var(--font-montserrat);
+  }
+}
+
+/*
+ * El diseño está maquetado sobre un lienzo de 1440px (Figma).
+ * Cada sección es un "artboard" de 1440px que se escala con `zoom`
+ * para ocupar el ancho del viewport (ver --k en Layout.astro).
+ */
+@utility artboard {
+  position: relative;
+  width: 1440px;
+  zoom: var(--k, 1);
+}
+
+/* ---------------------------------------------------------------------------
+ * Movimiento
+ * Las animaciones usan `transform`; las utilidades de Tailwind (rotate-*,
+ * scale-*, translate-*) usan las propiedades individuales, así que se
+ * combinan sin pisarse.
+ * ------------------------------------------------------------------------ */
+
+/* Péndulo del carnet + hebilla (scripts/pendulum.ts) */
+.swing {
+  transform: rotate(var(--swing, 0deg)) translateZ(0);
+  will-change: transform;
+}
+
+/* Texto dividido en letras (SplitText.astro) */
+.split .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.split .char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+@keyframes char-wave {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translate3d(0, -0.18em, 0) rotate(-6deg);
+  }
+}
+
+@keyframes f-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -160px, 0) rotate(-35deg);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes f-sway {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(5deg);
+  }
+  70% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes cursor-tap {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+  78% {
+    transform: translate3d(4px, 4px, 0) scale(0.82);
+  }
+  88% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Aparición al hacer scroll ([data-reveal] + .is-in, ver scripts/reveal.ts) */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+    transition:
+      opacity 0.9s ease,
+      transform 1.1s var(--ease-out-expo);
+    transition-delay: var(--d, 0ms);
+  }
+
+  .js [data-reveal="pop"] {
+    transform: scale(0.6) rotate(-10deg);
+    transition:
+      opacity 0.6s ease,
+      transform 0.9s var(--ease-spring);
+    transition-delay: var(--d, 0ms);
+  }
+
+  .js [data-reveal="draw"] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+    transition-delay: var(--d, 0ms);
+  }
+
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal="draw"].is-in {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .js .split .char {
+    opacity: 0;
+    transform: translate3d(0, 0.6em, 0) rotate(14deg);
+    transition:
+      opacity 0.5s ease,
+      transform 0.9s var(--ease-spring);
+    transition-delay: calc(var(--d, 0ms) + var(--i) * var(--step, 40ms));
+  }
+
+  .js .split.is-in .char {
+    opacity: 1;
+    transform: none;
+  }
+
+  .split-hover:hover .char {
+    animation: char-wave 0.7s var(--ease-spring) calc(var(--i) * 35ms);
+  }
+
+  /* Logo */
+  .logo-f {
+    display: inline-block;
+    transform-origin: 50% 80%;
+    animation:
+      f-drop 1.2s cubic-bezier(0.3, 1.45, 0.5, 1) 0.6s both,
+      f-sway 5s ease-in-out 2.2s infinite;
+  }
+
+  .logo-cursor {
+    animation: cursor-tap 3.2s ease-in-out 2s infinite;
+  }
+
+  /* Polaroids que caen (ProjectsGrid.astro) */
+  .js [data-drop]:not(.dropped) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

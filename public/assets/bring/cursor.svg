@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="51.6751" height="51.6751" viewBox="0 0 51.6751 51.6751" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Flat">
+<g id="Union (Stroke)" filter="url(#filter0_d_0_71)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8.88649 6.30274C9.96115 5.22808 11.5648 4.88073 12.9878 5.41436L41.409 16.0723C42.9975 16.668 44.014 18.2277 43.9175 19.9216C43.821 21.6154 42.6341 23.0496 40.9881 23.4611L29.0335 26.4497L26.0448 38.4044C25.6333 40.0503 24.1991 41.2373 22.5053 41.3338C20.8115 41.4302 19.2518 40.4138 18.6561 38.8252L7.99811 10.404C7.46447 8.98101 7.81183 7.3774 8.88649 6.30274Z" fill="white"/>
+</g>
+<path id="Union" fill-rule="evenodd" clip-rule="evenodd" d="M12.0806 7.83359C11.6063 7.65571 11.0717 7.77149 10.7135 8.12971C10.3553 8.48793 10.2395 9.02247 10.4174 9.49681L21.0753 37.918C21.2739 38.4475 21.7938 38.7863 22.3584 38.7542C22.923 38.722 23.4011 38.3264 23.5382 37.7777L26.9029 24.3191L40.3615 20.9545C40.9101 20.8173 41.3058 20.3392 41.338 19.7746C41.3701 19.21 41.0313 18.6901 40.5018 18.4915L12.0806 7.83359Z" fill="#7B4BC3"/>
+</g>
+<defs>
+<filter id="filter0_d_0_71" x="1.29993e-08" y="2.34958e-07" width="51.6751" height="51.6751" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2.58374"/>
+<feGaussianBlur stdDeviation="3.87562"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_71"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_71" result="shape"/>
+</filter>
+</defs>
+</svg>

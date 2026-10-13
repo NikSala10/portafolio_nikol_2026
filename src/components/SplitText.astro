@@ -1,0 +1,45 @@
+---
+/**
+ * Divide un texto en letras animables. Las letras entran cuando el elemento
+ * es visible (scripts/reveal.ts) y hacen una "ola" al pasar el mouse.
+ */
+interface Props {
+  text: string;
+  /** Retraso inicial en ms */
+  delay?: number;
+  /** Separación entre letras en ms */
+  step?: number;
+  /** Ola al hacer hover */
+  hover?: boolean;
+  class?: string;
+}
+
+const { text, delay = 0, step = 40, hover = true, class: className } = Astro.props;
+
+let i = 0;
+const words = text.split(" ").map((word) => [...word].map((char) => ({ char, i: i++ })));
+---
+
+<span
+  class:list={["split", hover && "split-hover", className]}
+  data-split
+  style={`--d: ${delay}ms; --step: ${step}ms`}
+>
+  <span class="sr-only">{text}</span>
+  <span aria-hidden="true">
+    {
+      words.map((chars, w) => (
+        <>
+          {w > 0 && " "}
+          <span class="word">
+            {chars.map(({ char, i }) => (
+              <span class="char" style={`--i: ${i}`}>
+                {char}
+              </span>
+            ))}
+          </span>
+        </>
+      ))
+    }
+  </span>
+</span>

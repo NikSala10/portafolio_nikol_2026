@@ -1,0 +1,227 @@
+---
+import SplitText from "../SplitText.astro";
+
+// Figma: "About me" (420:100) — 1440 × 994
+// Incluye el lanyard "Sin título-1" que en Figma está duplicado en Portada y
+// About (cada frame recorta su mitad). Aquí es un único elemento, recortado al
+// área Portada + About, para poder animarlo después.
+
+const software = [
+  { src: "/assets/about/sw-ai.svg", name: "Adobe Illustrator" },
+  { src: "/assets/about/sw-ae.svg", name: "Adobe After Effects" },
+  { src: "/assets/about/sw-figma.svg", name: "Figma" },
+  { src: "/assets/about/sw-capcut.svg", name: "CapCut" },
+  { src: "/assets/about/sw-pr.svg", name: "Adobe Premiere Pro" },
+  { src: "/assets/about/sw-ps.svg", name: "Adobe Photoshop" },
+  { src: "/assets/about/sw-canva.svg", name: "Canva" },
+];
+
+// Esquinas del recuadro "Estudiante de / Diseño de Medios Interactivos"
+const corners = [
+  { left: 595.25, top: 190.77 },
+  { left: 214.05, top: 179.76 },
+  { left: 592.16, top: 322.76 },
+  { left: 210.96, top: 311.75 },
+];
+
+const skew = "rotate(1.66deg) skewX(0.31deg)";
+
+// Corte del lanyard en coordenadas de About. La imagen del lanyard incluye la
+// hebilla y el borde superior del porta-carnet, así que todo lo que queda por
+// debajo de la argolla gira con el carnet; la cinta y la argolla quedan fijas.
+// El corte sube en la hebilla, que cuelga de la argolla en (1176, 12): ese es
+// el pivote del péndulo. La capa del lanyard empieza 564px más arriba.
+const toLayer = (points: number[][]) => points.map(([x, y]) => `${x}px ${y + 564}px`).join(", ");
+const cut = [[1440, 44], [1224, 44], [1197, 30], [1195, 8], [1162, 8], [1158, 30], [0, 30]];
+const strapClip = `polygon(${toLayer([[0, -564], [1440, -564], ...cut])})`;
+const buckleClip = `polygon(${toLayer([...cut, [0, 994], [1440, 994]])})`;
+---
+
+<section id="sobre-mi" class="artboard h-[994px] bg-paper" data-node-id="420:100">
+  <!-- Capa 1: elementos detrás del lanyard -->
+  <div class="absolute inset-0 overflow-hidden">
+    <!-- 09: papel cuadriculado -->
+    <div class="absolute top-[388px] left-[776px] flex h-[464.512px] w-[542.421px] items-center justify-center">
+      <img
+        src="/assets/shared/grid-paper.png"
+        alt=""
+        class="h-[379px] w-[477.988px] max-w-none shrink-0 rotate-[11.18deg] object-cover"
+      />
+    </div>
+
+    <!-- Стикер 2: sticker transparente -->
+    <div class="absolute top-[92px] left-[658px] flex h-[515.796px] w-[533.687px] items-center justify-center">
+      <div class="relative h-[426.559px] w-[320.916px] shrink-0 rotate-[128.12deg] overflow-clip rounded-[7.973px]">
+        <img
+          src="/assets/about/sticker.svg"
+          alt=""
+          width="287.03"
+          height="403.304"
+          class="absolute top-0 left-0 max-w-none"
+        />
+        <img
+          src="/assets/about/sticker-shadow.svg"
+          alt=""
+          width="180.391"
+          height="175.74"
+          class="absolute top-[261.78px] left-[137.21px] max-w-none mix-blend-multiply"
+        />
+      </div>
+    </div>
+    <div class="absolute top-[220.77px] left-[704.7px] flex h-[145.22px] w-[153.36px] items-center justify-center">
+      <img
+        src="/assets/about/sticker-curl.svg"
+        alt=""
+        width="113.778"
+        height="98.9669"
+        class="max-w-none shrink-0"
+        style="transform: rotate(130.19deg) scaleX(-1) skewX(-4.1deg)"
+      />
+    </div>
+
+    <!-- 08: carnet — cuelga de la hebilla y gira con ella (ver scripts/pendulum.ts) -->
+    <img
+      src="/assets/about/badge.webp"
+      alt="Carnet de Nikol Salamanca, Designer"
+      data-pendulum
+      class="swing absolute top-[42px] left-[633px] h-[811px] w-[761px] max-w-none origin-[543px_-30px] object-cover"
+    />
+
+    <!-- Star 2 -->
+    <img
+      src="/assets/shared/star-purple.png"
+      alt=""
+      class="absolute top-[284px] left-[1089px] size-[246px] max-w-none object-cover"
+    />
+  </div>
+
+  <!--
+    Capa 2: lanyard (recortado a Portada + About).
+    En Figma la hebilla es parte de la imagen del lanyard, así que se usan dos
+    copias recortadas con clip-path: la cinta y la argolla quedan fijas y la
+    hebilla (con el borde del porta-carnet) gira junto al carnet.
+  -->
+  <div class="pointer-events-none absolute top-[-564px] right-0 bottom-0 left-0 overflow-hidden">
+    <div class="absolute inset-0" style={`clip-path: ${strapClip}`}>
+      <div class="absolute top-[206px] left-[517.73px] flex h-[1244.949px] w-[1314.007px] items-center justify-center">
+        <div class="relative h-[940.433px] w-[1055.999px] shrink-0 -rotate-20 overflow-hidden">
+          <img
+            src="/assets/shared/lanyard.webp"
+            alt=""
+            class="absolute top-0 left-[-26.88%] h-[106.85%] w-[126.88%] max-w-none"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="swing absolute inset-0 origin-[1176px_576px]" style={`clip-path: ${buckleClip}`}>
+      <div class="absolute top-[206px] left-[517.73px] flex h-[1244.949px] w-[1314.007px] items-center justify-center">
+        <div class="relative h-[940.433px] w-[1055.999px] shrink-0 -rotate-20 overflow-hidden">
+          <img
+            src="/assets/shared/lanyard.webp"
+            alt=""
+            class="absolute top-0 left-[-26.88%] h-[106.85%] w-[126.88%] max-w-none"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Capa 3: elementos delante del lanyard (sin eventos salvo lo interactivo) -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden">
+    <!-- Blobs -->
+    <img src="/assets/about/blob-green.svg" alt="" width="589.348" height="589.348" class="absolute top-[-419.64px] left-[-204.64px] max-w-none" />
+    <img src="/assets/about/blob-green.svg" alt="" width="589.348" height="589.348" class="absolute top-[-395.64px] left-[-204.64px] max-w-none" />
+    <img src="/assets/about/blob-purple.svg" alt="" width="571.269" height="571.269" class="absolute top-[591.36px] left-[1083.36px] max-w-none animate-drift" />
+    <img src="/assets/about/blob-purple.svg" alt="" width="571.269" height="571.269" class="absolute top-[107.36px] left-[-293.64px] max-w-none animate-drift [animation-delay:-8s]" />
+
+    <!-- Carpeta con presentación: se inclina un poco al pasar el mouse -->
+    <div data-reveal class="absolute inset-0">
+      <div
+        class="absolute inset-0 origin-[430px_400px] transition-[rotate,translate] duration-700 ease-spring has-[.folder-hit:hover]:-translate-y-2 has-[.folder-hit:hover]:-rotate-2"
+      >
+        <img
+          src="/assets/about/folder.svg"
+          alt=""
+          width="532.487"
+          height="628.963"
+          class="folder-hit pointer-events-auto absolute top-[92px] left-[163.41px] max-w-none"
+        />
+
+        <div data-reveal style="--d: 250ms" class="absolute top-[203.08px] left-[238.96px] flex h-[36.154px] w-[329.513px] items-center justify-center">
+          <p
+            class="m-0 h-[26.659px] w-[329.026px] shrink-0 font-nelphim text-[20px] leading-normal text-white"
+            style={`transform: ${skew}`}
+          >
+            Estudiante de
+          </p>
+        </div>
+        <div class="absolute top-[229.74px] left-[237.48px] flex h-[71.689px] w-[330.345px] items-center justify-center">
+          <h2
+            class="m-0 h-[62.203px] w-[329.026px] shrink-0 font-borscha text-[32px] leading-[28px] font-bold text-white"
+            style={`transform: ${skew}`}
+          >
+            <SplitText text="Diseño de Medios Interactivos" delay={350} step={25} hover={false} />
+          </h2>
+        </div>
+
+        <div data-reveal="draw" style="--d: 300ms" class="absolute top-[181.52px] left-[216.58px] flex h-[143.869px] w-[386.507px] items-center justify-center">
+          <div class="h-[132.827px] w-[383.558px] shrink-0 border-2 border-solid border-white" style={`transform: ${skew}`}></div>
+        </div>
+        {
+          corners.map(({ left, top }, i) => (
+            <div
+              data-reveal="pop"
+              class="absolute flex h-[8.317px] w-[11.173px] items-center justify-center"
+              style={`left: ${left}px; top: ${top}px; --d: ${600 + i * 90}ms`}
+            >
+              <div class="h-[8.002px] w-[10.99px] shrink-0 border border-solid border-white bg-white" style={`transform: ${skew}`} />
+            </div>
+          ))
+        }
+
+        <div data-reveal style="--d: 700ms" class="absolute top-[344.16px] left-[228.82px] flex h-[278.022px] w-[327.742px] items-center justify-center">
+          <p
+            class="m-0 h-[268.808px] w-[321.584px] shrink-0 font-montserrat text-[18px] leading-normal font-normal text-white"
+            style={`transform: ${skew}`}
+          >
+            Transformo ideas en <strong class="font-semibold">soluciones visuales y digitales que comunican, conectan y generan experiencias con propósito.</strong>
+            Tengo experiencia en diseño gráfico, branding, diseño editorial, motion graphics, edición de video y diseño de interfaces de
+            alta,media - baja fidelidad en Figma, junto con conocimientos en UI/UX, diseño de interacción y desarrollo frontend.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Software -->
+    <img src="/assets/about/blob-orange.svg" alt="" width="232" height="232" class="absolute top-[779px] left-[277px] max-w-none animate-float-slow" />
+    <img src="/assets/about/blob-orange.svg" alt="" width="232" height="232" class="absolute top-[779px] left-[967px] max-w-none animate-float-slow [animation-delay:-4s]" />
+
+    <h2 class="pointer-events-auto absolute top-[786px] left-[621px] m-0 font-montserrat text-[42.897px] leading-normal font-semibold whitespace-nowrap text-brand">
+      <SplitText text="Software" step={45} />
+    </h2>
+
+    <div data-reveal class="absolute top-[838px] left-[277px] h-[93px] w-[887px] rounded-[20px] bg-white/20"></div>
+    <ul class="pointer-events-auto absolute top-[860px] left-[502px] m-0 flex w-[438px] list-none items-center gap-[15.6px] p-0">
+      {
+        software.map(({ src, name }, i) => (
+          <li data-reveal="pop" style={`--d: ${200 + i * 80}ms`} class="h-[49.289px] w-[49.207px] shrink-0">
+            <img
+              src={src}
+              alt={name}
+              title={name}
+              class="block size-full max-w-none transition-[translate,scale,rotate,filter] duration-300 ease-spring hover:-translate-y-2 hover:scale-120 hover:-rotate-8 hover:drop-shadow-[0_8px_10px_rgba(0,116,229,0.35)]"
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <!-- Star 7 (a nivel raíz en Figma, encima de todo) -->
+  <img src="/assets/shared/star-blue.png" alt="" class="absolute top-[13px] left-[878px] size-[129px] max-w-none object-cover animate-float" />
+  <img src="/assets/shared/star-blue.png" alt="" class="absolute top-[680px] left-[1114px] size-[129px] max-w-none object-cover animate-float [animation-delay:-3s]" />
+</section>
+
+<script>
+  import "../../scripts/pendulum.ts";
+</script>

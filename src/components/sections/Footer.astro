@@ -1,0 +1,40 @@
+---
+import SplitText from "../SplitText.astro";
+import { social } from "../../data/links";
+
+// Figma: "Footer" (535:5229) — 1440 × 214
+const { email, linkedin, behance, github } = social;
+---
+
+<footer class="artboard h-[214px] overflow-hidden bg-sky" data-node-id="535:5229">
+  <div class="absolute top-[59px] left-[321px] flex items-center gap-[212px] font-borscha text-[32px] leading-normal font-bold text-white">
+    <h2 class="m-0 w-[425px] shrink-0 text-[32px] font-bold"><SplitText text="Contáctame" step={35} /></h2>
+    <h2 class="m-0 w-[110px] shrink-0 text-[32px] font-bold"><SplitText text="Redes" delay={150} step={35} /></h2>
+  </div>
+
+  <div class="absolute top-[103px] left-[323px] flex items-center gap-[212px]">
+    <a href={`mailto:${email}`} class="group flex w-[423px] shrink-0 items-start gap-[5px] text-white no-underline">
+      <img src="/assets/footer/mail.svg" alt="" class="h-[24.76px] w-[33px] shrink-0 transition-[rotate,scale] duration-300 ease-spring group-hover:-rotate-12 group-hover:scale-115" />
+      <span class="bg-[linear-gradient(white,white)] bg-[length:0%_2px] bg-bottom bg-no-repeat font-montserrat text-[24px] leading-normal font-semibold whitespace-nowrap transition-[background-size] duration-500 ease-out-expo group-hover:bg-[length:100%_2px]">{email}</span>
+    </a>
+
+    <div class="flex shrink-0 items-center gap-[25.227px]">
+      <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="block transition-[translate,scale,rotate] duration-300 ease-spring hover:-translate-y-1.5 hover:scale-115 hover:-rotate-6">
+        <img src="/assets/footer/linkedin.svg" alt="" class="block size-[37px]" />
+      </a>
+      <a href={behance} target="_blank" rel="noopener noreferrer" aria-label="Behance" class="block transition-[translate,scale,rotate] duration-300 ease-spring hover:-translate-y-1.5 hover:scale-115 hover:-rotate-6">
+        <img src="/assets/footer/behance.svg" alt="" class="block size-[37px]" />
+      </a>
+      <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="relative block size-[37px] transition-[translate,scale,rotate] duration-300 ease-spring hover:-translate-y-1.5 hover:scale-115 hover:-rotate-6">
+        <span class="absolute top-[5px] left-[3px] h-[25px] w-[30px] bg-white"></span>
+        <img src="/assets/footer/github-bg.svg" alt="" class="absolute inset-0 size-[37px]" />
+        <img
+          src="/assets/footer/github.svg"
+          alt=""
+          class="absolute top-[6px] left-[6px] h-[23.408px] w-[24px]"
+          style="mask: url('/assets/footer/github-mask.svg') no-repeat 0 0 / 24px 24px"
+        />
+      </a>
+    </div>
+  </div>
+</footer>

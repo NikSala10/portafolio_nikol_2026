@@ -1,0 +1,47 @@
+---
+import Polaroid from "../Polaroid.astro";
+
+// Figma: "Projects" (531:4085) — 1440 × 1203 (+40px de separación hasta el contacto)
+type Item =
+  | { kind: "photo"; id: string; src: string; alt: string; box: [number, number, number, number]; natural: [number, number]; rot: number }
+  | { kind: "blob"; src: string; left: number; top: number; size: number };
+
+// Orden de capas tal cual en Figma. `rot` = rotación horneada en la exportación.
+const items: Item[] = [
+  { kind: "photo", id: "calimatch", src: "calimatch.png", alt: "CaliMatch", box: [122, 0, 397.362, 345.44], natural: [892, 756], rot: -12.93 },
+  { kind: "photo", id: "tuski", src: "tuski.png", alt: "Tuski", box: [927, 11.32, 399.097, 347.936], natural: [895, 783], rot: 13.46 },
+  { kind: "photo", id: "sun", src: "sun.png", alt: "Here comes the sun", box: [520, 702, 396.641, 344.408], natural: [890, 786], rot: 12.72 },
+  { kind: "photo", id: "uxui", src: "uxui.png", alt: "El Jardín de Eva — UX for e-commerce wellness", box: [95, 335, 399.421, 348.405], natural: [896, 794], rot: -13.55 },
+  { kind: "blob", src: "blob-purple.svg", left: -225.64, top: 573.36, size: 571.269 },
+  { kind: "photo", id: "galaxy", src: "galaxy.png", alt: "Galaxy — UI Design", box: [122, 697, 389.06, 333.735], natural: [875, 764], rot: 10.55 },
+  { kind: "photo", id: "plate", src: "plate.png", alt: "Plate — Case study UX/UI", box: [544, 396, 346.202, 277.487], natural: [789, 652], rot: -0.36 },
+  { kind: "photo", id: "hwell", src: "hwell.png", alt: "HWell", box: [956, 340, 338.076, 389.562], natural: [773, 876], rot: 9.61 },
+  { kind: "blob", src: "blob-blue.svg", left: 1117.36, top: 464.36, size: 722.269 },
+  { kind: "photo", id: "jetly", src: "jetly.png", alt: "Jetly — Travel top destination of the world", box: [908, 725, 396.457, 344.145], natural: [890, 785], rot: 12.66 },
+  { kind: "photo", id: "sonicfy", src: "sonicfy.png", alt: "Sonicfy", box: [574, 13.91, 286.299, 348.767], natural: [669, 790], rot: -0.36 },
+];
+---
+
+<!-- Sin overflow-hidden: las fotos caen desde la carpeta de la sección anterior -->
+<section class="artboard h-[1243px] bg-paper" data-node-id="531:4085" data-drop-zone>
+  {
+    items.map((item) =>
+      item.kind === "photo" ? (
+        <Polaroid src={`/assets/projects/${item.src}`} alt={item.alt} box={item.box} natural={item.natural} role="drop" id={item.id} rot={item.rot} />
+      ) : (
+        <img
+          src={`/assets/projects/${item.src}`}
+          alt=""
+          width={item.size}
+          height={item.size}
+          class="pointer-events-none absolute max-w-none animate-drift"
+          style={`left: ${item.left}px; top: ${item.top}px`}
+        />
+      ),
+    )
+  }
+</section>
+
+<script>
+  import "../../scripts/polaroid-drop.ts";
+</script>
