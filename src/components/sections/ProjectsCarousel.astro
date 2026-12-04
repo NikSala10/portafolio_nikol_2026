@@ -1,0 +1,705 @@
+---
+import T from "../T.astro";
+import { projects, bands, type Band } from "../../data/projects";
+import { social } from "../../data/links";
+
+/*
+ * Carrusel horizontal con parallax: al hacer scroll vertical la sección se
+ * queda fija y los proyectos pasan de lado, agrupados por categoría.
+ * Capas a distinta profundidad: cielo (de día a atardecer), sol que se pone,
+ * nubes, colinas, tarjetas y plantas en primer plano.
+ * Motor: scripts/carousel.ts. Con "reducir movimiento" es un carrusel normal
+ * con scroll horizontal, sin capas en movimiento.
+ */
+
+const order = Object.keys(bands) as Band[];
+const chapters = order
+  .map((band, i) => ({ band, n: String(i + 1).padStart(2, "0"), items: projects.filter((p) => p.band === band) }))
+  .filter((c) => c.items.length);
+
+const tilts = [-2.4, 1.8, -1.2, 2.6, -1.8, 1.2, -2.8, 2];
+
+// Etiquetas en inglés (las que no son iguales en ambos idiomas)
+const tagEn: Record<string, string> = {
+  Equipo: "Team",
+  Productividad: "Productivity",
+  Código: "Code",
+  Música: "Music",
+  Bienestar: "Wellness",
+  Revista: "Magazine",
+  Diagramación: "Layout",
+  "Juego phygital": "Phygital game",
+  Ilustración: "Illustration",
+  Viajes: "Travel",
+  Comunidad: "Community",
+  "Sitio web": "Website",
+  Marca: "Brand",
+};
+let k = 0;
+
+// Nubes del fondo (posición en % del ancho de su capa, altura en % de la pantalla)
+const farClouds = [
+  [2, 12, 220], [16, 26, 160], [28, 8, 260], [41, 20, 180], [53, 10, 240], [66, 28, 150], [77, 14, 220], [90, 22, 190],
+];
+const nearStickers = [
+  { src: "cloud-1.svg", x: 9, y: 6, w: 170 },
+  { src: "sprig.svg", x: 21, y: 80, w: 64 },
+  { src: "cloud-2.svg", x: 34, y: 4, w: 140 },
+  { src: "leaf.svg", x: 47, y: 84, w: 74 },
+  { src: "cloud-1.svg", x: 60, y: 9, w: 150 },
+  { src: "sprig.svg", x: 72, y: 80, w: 68 },
+  { src: "cloud-2.svg", x: 85, y: 5, w: 160 },
+  { src: "leaf.svg", x: 95, y: 84, w: 70 },
+];
+---
+
+<section id="galeria" class="hcar" data-hcar aria-labelledby="hcar-title">
+  <div class="hcar__sticky">
+    <!-- Cielo: día → atardecer -->
+    <div class="hcar__sky hcar__sky--day" aria-hidden="true"></div>
+    <div class="hcar__sky hcar__sky--dusk" data-dusk aria-hidden="true"></div>
+    <div class="hcar__sun" data-sun aria-hidden="true"><span data-sun-late></span></div>
+
+    <div class="hcar__layer" data-depth="0.1" aria-hidden="true">
+      {farClouds.map(([x, y, w]) => <img src="/assets/nature/cloud-soft.svg" alt="" class="hcar__far-cloud" style={`left:${x}%;top:${y}%;width:${w}px`} />)}
+    </div>
+    <div class="hcar__layer hcar__hills" data-depth="0.28" data-tint="hills" aria-hidden="true"></div>
+
+    <!-- Proyectos -->
+    <ul class="hcar__track" data-track>
+      <li class="hcar__intro">
+        <h2 id="hcar-title" class="hcar__title">
+          <span class="hcar__kicker"><T es="Recorre mis" en="Take a walk through" /></span>
+          <span class="hcar__big"><T es="proyectos" en="my projects" /></span>
+        </h2>
+        <p class="hcar__hint" aria-hidden="true">
+          <T es="sigue bajando" en="keep scrolling" />
+          <svg viewBox="0 0 60 20" class="hcar__arrow"><path d="M2 10h52M44 2l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </p>
+      </li>
+
+      {
+        chapters.map((c) => (
+          <>
+            <li class="hcar__chapter" data-chapter={c.band} id={`cap-${c.band}`}>
+              <span class="hcar__tape" style={`background:${bands[c.band].color}`} aria-hidden="true" />
+              <span class="hcar__chapter-n" aria-hidden="true">{c.n}</span>
+              <h3 class="hcar__chapter-title">
+                <T es={bands[c.band].es} en={bands[c.band].en} />
+              </h3>
+              <p class="hcar__chapter-count">
+                <T es={`${c.items.length} ${c.items.length === 1 ? "proyecto" : "proyectos"}`} en={`${c.items.length} ${c.items.length === 1 ? "project" : "projects"}`} />
+              </p>
+            </li>
+            {c.items.map((p) => {
+              const tilt = tilts[k++ % tilts.length];
+              return (
+                <li class="pcard" data-card style={`--tilt:${tilt}deg`}>
+                  <article class="pcard__frame">
+                    <div class="pcard__media">
+                      <img src={p.cover} alt="" width="808" height="632" decoding="async" />
+                    </div>
+                    <div class="pcard__body">
+                      <p class="pcard__tags"><T es={p.tags.join(" · ")} en={p.tags.map((t) => tagEn[t] ?? t).join(" · ")} /></p>
+                      <h4 class="pcard__title">{p.title}</h4>
+                      <p class="pcard__desc">
+                        <T es={p.es} en={p.en} />
+                      </p>
+                      {p.href && (
+                        <a class="pcard__cta" href={p.href} target="_blank" rel="noopener noreferrer">
+                          <T es={p.cta.es} en={p.cta.en} />
+                          <span class="sr-only">
+                            <T es={`: ${p.title} (se abre en otra pestaña)`} en={`: ${p.title} (opens in a new tab)`} />
+                          </span>
+                          <span aria-hidden="true" class="pcard__arrow">↗</span>
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
+          </>
+        ))
+      }
+
+      <li class="hcar__end">
+        <a href={social.behance} target="_blank" rel="noopener noreferrer" class="hcar__more">
+          <img src="/assets/shared/star-pin.png" alt="" class="hcar__more-pin" />
+          <span class="hcar__more-kicker"><T es="¿Quieres ver más?" en="Want to see more?" /></span>
+          <span class="hcar__more-big"><T es="Todo mi trabajo" en="All my work" /></span>
+          <span class="hcar__more-cta">Behance ↗</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Primer plano -->
+    <div class="hcar__layer hcar__front" data-depth="1.3" aria-hidden="true">
+      {nearStickers.map((s) => <img src={`/assets/nature/${s.src}`} alt="" class="hcar__sticker" style={`left:${s.x}%;top:${s.y}%;width:${s.w}px`} />)}
+    </div>
+    <div class="hcar__layer hcar__grass" data-depth="1.5" data-tint="grass" aria-hidden="true"></div>
+
+    <!-- Capítulos + progreso -->
+    <nav class="hcar__nav" aria-label="Categorías de proyectos" data-es-aria-label="Categorías de proyectos" data-en-aria-label="Project categories">
+      <ol>
+        {
+          chapters.map((c) => (
+            <li>
+              <button type="button" data-goto={c.band}>
+                <T es={bands[c.band].short.es} en={bands[c.band].short.en} />
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+      <span class="hcar__bar" aria-hidden="true"><span data-bar></span></span>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hcar {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    height: 500vh; /* scripts/carousel.ts lo ajusta al largo real */
+    background: var(--color-paper);
+  }
+
+  .hcar__sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  /* ---- Cielo ---- */
+  .hcar__sky {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hcar__sky--day {
+    background: linear-gradient(180deg, #f1f1f1 0%, #d9e9fc 16%, #b7d5f6 58%, #e6f0fb 100%);
+  }
+
+  .hcar__sky--dusk {
+    opacity: 0;
+    background: linear-gradient(180deg, #f1f1f1 0%, #c9b0ea 16%, #f0a7b4 46%, #ffb26b 74%, #ffe0b0 100%);
+  }
+
+  .hcar__sun {
+    position: absolute;
+    left: 66%;
+    top: 0;
+    width: clamp(120px, 20vmin, 220px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 38%, #fff6c9, #ffd45e 55%, #ffb733);
+    box-shadow:
+      0 0 60px 20px rgb(255 214 94 / 0.45),
+      0 0 160px 60px rgb(255 214 94 / 0.2);
+    will-change: transform;
+  }
+
+  .hcar__sun span {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    background: radial-gradient(circle at 40% 38%, #ffd8a8, #ff8a3d 55%, #f0603a);
+    box-shadow: 0 0 80px 30px rgb(255 120 60 / 0.4);
+  }
+
+  /* ---- Capas ---- */
+  .hcar__layer {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 100%;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .hcar__far-cloud {
+    position: absolute;
+    max-width: none;
+    opacity: 0.85;
+  }
+
+  /* Colinas y pasto: siluetas que se repiten (máscara SVG), coloreadas con currentColor */
+  .hcar__hills,
+  .hcar__grass {
+    top: auto;
+    background: currentColor;
+    -webkit-mask: var(--shape) repeat-x 0 100% / var(--tile) 100%;
+    mask: var(--shape) repeat-x 0 100% / var(--tile) 100%;
+  }
+
+  .hcar__hills {
+    --shape: url("/assets/nature/hills.svg");
+    --tile: 1600px;
+    height: 30%;
+    color: #9cc6f1;
+  }
+
+  .hcar__front .hcar__sticker {
+    position: absolute;
+    max-width: none;
+    filter: drop-shadow(0 10px 14px rgb(0 40 90 / 0.2));
+  }
+
+  .hcar__grass {
+    --shape: url("/assets/nature/grass.svg");
+    --tile: 900px;
+    z-index: 3;
+    height: 11%;
+    color: #2bb5a8;
+  }
+
+  .hcar__front {
+    z-index: 3;
+  }
+
+  /* ---- Pista ---- */
+  .hcar__track {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: clamp(36px, 5vw, 80px);
+    height: 100%;
+    width: max-content;
+    margin: 0;
+    padding: 0 12vw 0 max(20px, 8vw);
+    list-style: none;
+    will-change: transform;
+  }
+
+  .hcar__intro {
+    width: clamp(280px, 34vw, 520px);
+    color: var(--color-brand);
+  }
+
+  .hcar__title {
+    margin: 0;
+    font-weight: 400;
+    line-height: 0.95;
+  }
+
+  .hcar__kicker {
+    display: block;
+    font-family: var(--font-nelphim);
+    font-size: clamp(30px, 3vw, 46px);
+  }
+
+  .hcar__big {
+    display: block;
+    font-family: var(--font-borscha);
+    font-weight: 700;
+    font-size: clamp(64px, 8vw, 128px);
+    letter-spacing: -0.02em;
+  }
+
+  .hcar__hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 0;
+    font: 400 clamp(20px, 1.8vw, 26px) / 1 var(--font-oleo);
+  }
+
+  .hcar__arrow {
+    width: 56px;
+    animation: nudge 1.8s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+  }
+
+  @keyframes nudge {
+    50% {
+      transform: translateX(10px);
+    }
+  }
+
+  /* Capítulo: nota de papel con cinta */
+  .hcar__chapter {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: clamp(240px, 22vw, 340px);
+    aspect-ratio: 4 / 5;
+    padding: 28px;
+    background:
+      repeating-linear-gradient(transparent 0 27px, rgb(0 116 229 / 0.1) 27px 28px),
+      #fffdf8;
+    border-radius: 4px;
+    rotate: -3deg;
+    box-shadow: 0 30px 50px -28px rgb(0 40 90 / 0.5);
+    color: var(--color-brand);
+  }
+
+  .hcar__tape {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 120px;
+    height: 30px;
+    translate: -50% 0;
+    rotate: 4deg;
+    opacity: 0.85;
+  }
+
+  .hcar__chapter-n {
+    position: absolute;
+    top: 18px;
+    left: 24px;
+    font: 700 clamp(80px, 9vw, 140px) / 1 var(--font-borscha);
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-brand);
+    opacity: 0.9;
+  }
+
+  .hcar__chapter-title {
+    margin: 0;
+    font: 700 clamp(30px, 2.8vw, 42px) / 1 var(--font-borscha);
+  }
+
+  .hcar__chapter-count {
+    margin: 12px 0 0;
+    font: 400 clamp(18px, 1.5vw, 22px) / 1 var(--font-nelphim);
+    opacity: 0.8;
+  }
+
+  /* Tarjeta de proyecto (polaroid) */
+  .pcard {
+    flex-shrink: 0;
+    width: clamp(270px, 25vw, 380px);
+    will-change: transform;
+  }
+
+  .pcard__frame {
+    padding: 12px 12px 22px;
+    background: #fff;
+    border-radius: 6px;
+    rotate: var(--tilt);
+    box-shadow:
+      0 1px 0 rgb(0 0 0 / 0.04),
+      0 30px 50px -26px rgb(0 40 90 / 0.55);
+    transition:
+      rotate 0.5s var(--ease-out),
+      translate 0.5s var(--ease-out),
+      box-shadow 0.5s var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pcard__frame:hover {
+      rotate: 0deg;
+      translate: 0 -8px;
+      box-shadow:
+        0 1px 0 rgb(0 0 0 / 0.04),
+        0 40px 60px -26px rgb(0 40 90 / 0.6);
+    }
+
+    .pcard__frame:hover .pcard__media img {
+      scale: 1.03;
+    }
+  }
+
+  .pcard__frame:focus-within {
+    rotate: 0deg;
+  }
+
+  /* Misma proporción que las portadas (808 × 632): la imagen se ve completa y centrada */
+  .pcard__media {
+    position: relative;
+    aspect-ratio: 808 / 632;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #e9eef5;
+  }
+
+  .pcard__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: scale 0.6s var(--ease-out);
+  }
+
+  .pcard__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 8px 0;
+  }
+
+  .pcard__tags {
+    margin: 0;
+    font: 600 11px/1.2 var(--font-montserrat);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6f8fb3;
+  }
+
+  .pcard__title {
+    margin: 0;
+    font: 700 clamp(24px, 2vw, 30px) / 1 var(--font-borscha);
+    color: var(--color-brand);
+  }
+
+  .pcard__desc {
+    margin: 0;
+    font: 400 14.5px/1.5 var(--font-montserrat);
+    color: #2a2f36;
+  }
+
+  .pcard__cta {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 11px 16px;
+    border-radius: 999px;
+    background: var(--color-brand);
+    color: #fff;
+    font: 600 13.5px/1 var(--font-montserrat);
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      transform 0.16s var(--ease-out);
+  }
+
+  .pcard__cta:active {
+    transform: scale(0.97);
+  }
+
+  .pcard__arrow {
+    display: inline-block;
+    transition: translate 0.3s var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pcard__cta:hover {
+      background: #005bb5;
+    }
+
+    .pcard__cta:hover .pcard__arrow {
+      translate: 2px -2px;
+    }
+  }
+
+  .pcard__cta:focus-visible,
+  .hcar__more:focus-visible,
+  .hcar__nav button:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  /* Final: Behance */
+  .hcar__end {
+    flex-shrink: 0;
+  }
+
+  .hcar__more {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: clamp(260px, 24vw, 340px);
+    padding: 56px 32px 34px;
+    border-radius: 26px;
+    background: #a07dd6;
+    color: #fff;
+    text-decoration: none;
+    rotate: 3deg;
+    box-shadow: 0 30px 50px -26px rgb(60 20 110 / 0.6);
+    transition:
+      rotate 0.5s var(--ease-out),
+      transform 0.16s var(--ease-out);
+  }
+
+  .hcar__more:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hcar__more:hover {
+      rotate: -1deg;
+    }
+  }
+
+  .hcar__more-pin {
+    position: absolute;
+    top: -50px;
+    right: 14px;
+    width: 104px;
+    max-width: none;
+  }
+
+  .hcar__more-kicker {
+    font: 400 28px/1 var(--font-nelphim);
+  }
+
+  .hcar__more-big {
+    font: 700 40px/1 var(--font-borscha);
+  }
+
+  .hcar__more-cta {
+    margin-top: 18px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: #fff;
+    color: #8a5ecd;
+    font: 700 14px/1 var(--font-montserrat);
+  }
+
+  /* ---- Navegación de capítulos ---- */
+  .hcar__nav {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: clamp(14px, 3vh, 28px);
+    translate: -50% 0;
+    padding: 6px 6px 10px;
+    border-radius: 22px;
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: blur(12px) saturate(1.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    box-shadow: 0 10px 30px -14px rgb(0 40 90 / 0.4);
+  }
+
+  .hcar__nav ol {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hcar__nav button {
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-brand);
+    font: 600 13px/1 var(--font-montserrat);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.16s var(--ease-out);
+  }
+
+  .hcar__nav button:active {
+    transform: scale(0.97);
+  }
+
+  .hcar__nav button[aria-current="true"] {
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  .hcar__bar {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(0 116 229 / 0.15);
+    overflow: hidden;
+  }
+
+  .hcar__bar span {
+    display: block;
+    height: 100%;
+    background: var(--color-brand);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  @media (max-width: 599px) {
+    .hcar__track {
+      gap: 28px;
+      padding-right: 20vw;
+    }
+
+    .hcar__intro {
+      width: 78vw;
+    }
+
+    .pcard {
+      width: 76vw;
+    }
+
+    .hcar__chapter {
+      width: 66vw;
+      aspect-ratio: 1;
+    }
+
+    .hcar__nav button {
+      padding: 9px 10px;
+      font-size: 12px;
+    }
+
+    .hcar__front .hcar__sticker {
+      scale: 0.7;
+    }
+  }
+
+  @media (max-height: 700px) {
+    .pcard__desc {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  /* ---- Sin movimiento: carrusel con scroll horizontal normal ---- */
+  .hcar.is-static {
+    height: auto;
+  }
+
+  .hcar.is-static .hcar__sticky {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+
+  .hcar.is-static .hcar__track {
+    min-height: 100svh;
+  }
+
+  .hcar.is-static .pcard,
+  .hcar.is-static .hcar__chapter {
+    scroll-snap-align: center;
+  }
+
+  .hcar.is-static .hcar__layer,
+  .hcar.is-static .hcar__sky,
+  .hcar.is-static .hcar__sun {
+    position: absolute;
+  }
+
+  .hcar.is-static .hcar__nav {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hcar__arrow {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import "../../scripts/carousel.ts";
+</script>
