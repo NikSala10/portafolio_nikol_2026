@@ -12,6 +12,13 @@ const observer = new IntersectionObserver(
   { rootMargin: "0px 0px -12% 0px" },
 );
 
-targets.forEach((el) => observer.observe(el));
+const start = () => targets.forEach((el) => observer.observe(el));
+
+// Con la pantalla de carga activa, las entradas esperan a que se cierre.
+if (document.documentElement.classList.contains("is-loading")) {
+  window.addEventListener("loader:done", start, { once: true });
+} else {
+  start();
+}
 
 export {};

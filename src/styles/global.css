@@ -99,6 +99,28 @@
     background: var(--color-paper);
   }
 
+  /* Idioma: se muestra solo la versión del idioma activo (components/T.astro) */
+  html:not([lang="en"]) [data-lang="en"],
+  html[lang="en"] [data-lang="es"] {
+    display: none !important;
+  }
+
+  /* Variante que conserva su caja (para alinear la otra versión encima) */
+  html[lang="en"] [data-lang="es"][data-lang-keep] {
+    display: inline !important;
+    visibility: hidden;
+  }
+
+  /* Anclas de la navbar: dejan espacio para la barra fija */
+  [id] {
+    scroll-margin-top: 84px;
+  }
+
+  /* Pantalla de carga activa (components/Loader.astro) */
+  .js.is-loading {
+    overflow: hidden;
+  }
+
   body {
     margin: 0;
     overflow-x: clip;
@@ -115,6 +137,18 @@
   position: relative;
   width: 1440px;
   zoom: var(--k, 1);
+}
+
+/*
+ * Celular: las secciones de lienzo que se mantienen (Inicio, carpeta de
+ * proyectos) se recortan a su contenido para verse más grandes:
+ * data-crop="x ancho" en px del lienzo (ver --crop-x / --crop-w en cada sección).
+ */
+@media (max-width: 1023px) {
+  .artboard[data-crop] {
+    zoom: calc(var(--vwn, 390) / var(--crop-w));
+    margin-left: calc(-1px * var(--crop-x));
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -178,6 +212,16 @@
   }
 }
 
+@keyframes badge-sway {
+  0%,
+  100% {
+    rotate: -2.5deg;
+  }
+  50% {
+    rotate: 2.5deg;
+  }
+}
+
 @keyframes cursor-tap {
   0%,
   70%,
@@ -193,6 +237,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   /* Aparición al hacer scroll ([data-reveal] + .is-in, ver scripts/reveal.ts) */
   .js [data-reveal] {
     opacity: 0;
@@ -257,6 +305,12 @@
 
   .logo-cursor {
     animation: cursor-tap 3.2s ease-in-out 2s infinite;
+  }
+
+  /* El logo de la portada espera a que se cierre la pantalla de carga */
+  .js.is-loading .logo-f,
+  .js.is-loading .logo-cursor {
+    animation-play-state: paused;
   }
 
   /* Polaroids que caen (ProjectsGrid.astro) */

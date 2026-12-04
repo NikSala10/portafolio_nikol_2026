@@ -1,22 +1,31 @@
 ---
 import "../styles/global.css";
+import Loader from "../components/Loader.astro";
+import Navbar from "../components/Navbar.astro";
 
 interface Props {
   title?: string;
+  titleEn?: string;
   description?: string;
+  descriptionEn?: string;
+  /** Muestra la pantalla de carga con el logotipo animado. */
+  loader?: boolean;
 }
 
 const {
-  title = "Nikol Salamanca — Portafolio",
+  title = "Nikol Salamanca",
+  titleEn = "Nikol Salamanca",
+  loader = false,
+  descriptionEn = "Portfolio of Nikol Salamanca, Interactive Media Design student: UX/UI, frontend, motion graphics and interactive design.",
   description = "Portafolio de Nikol Salamanca, estudiante de Diseño de Medios Interactivos: UX/UI, frontend, motion graphics y diseño interactivo.",
 } = Astro.props;
 ---
 
-<html lang="es">
+<html lang="es" class={loader ? "is-loading" : undefined} data-es-title={title} data-en-title={titleEn}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={description} data-es-content={description} data-en-content={descriptionEn} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.svg" />
@@ -26,16 +35,39 @@ const {
       (() => {
         const root = document.documentElement;
         root.classList.add("js");
-        const update = () => root.style.setProperty("--k", String(root.clientWidth / 1440));
+        // Siempre empezar arriba: sin restaurar el scroll anterior ni saltar al ancla de la URL.
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+        // (solo si la persona aún no ha empezado a moverse por la página)
+        let moved = false;
+        for (const ev of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+          addEventListener(ev, () => (moved = true), { once: true, passive: true });
+        }
+        const toTop = () => moved || window.scrollTo(0, 0);
+        toTop();
+        addEventListener("DOMContentLoaded", toTop, { once: true });
+        addEventListener("load", toTop, { once: true });
+        // Idioma guardado (scripts/i18n.ts), aplicado antes de pintar.
+        try {
+          if (localStorage.getItem("nikol-lang") === "en") root.lang = "en";
+        } catch {}
+        const update = () => {
+          root.style.setProperty("--k", String(root.clientWidth / 1440));
+          root.style.setProperty("--vwn", String(root.clientWidth));
+        };
         update();
         new ResizeObserver(update).observe(root);
       })();
     </script>
   </head>
   <body>
+    {loader && <Loader />}
+    <Navbar />
     <slot />
     <script>
+      import "../scripts/i18n.ts";
       import "../scripts/reveal.ts";
+      import "../scripts/parallax.ts";
     </script>
   </body>
 </html>

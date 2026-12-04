@@ -1,0 +1,324 @@
+---
+/**
+ * Navbar fija: anclas a cada sección + selector de idioma ES/EN.
+ * - Escritorio: píldora centrada; el enlace de la sección visible se resalta.
+ * - Móvil (< 900px): marca + idioma + botón de menú con lista numerada.
+ * - Siempre visible.
+ */
+import T from "./T.astro";
+
+const links = [
+  { id: "inicio", es: "Inicio", en: "Home" },
+  { id: "sobre-mi", es: "Sobre mí", en: "About" },
+  { id: "esencia", es: "Lo que me mueve", en: "What drives me" },
+  { id: "servicios", es: "Servicios", en: "Services" },
+  { id: "proyectos", es: "Proyectos", en: "Projects" },
+  { id: "contacto", es: "Contacto", en: "Contact" },
+];
+---
+
+<header class="nav" data-nav>
+  <nav class="nav__bar" aria-label="Principal" data-es-aria-label="Principal" data-en-aria-label="Main">
+    <a href="#inicio" class="nav__mark" aria-label="Nikol Salamanca — inicio" data-es-aria-label="Nikol Salamanca — inicio" data-en-aria-label="Nikol Salamanca — home">N</a>
+
+    <ul class="nav__links" data-nav-list id="nav-list">
+      {
+        links.map((l, i) => (
+          <li>
+            <a href={`#${l.id}`} data-nav-link={l.id}>
+              <span class="nav__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <T es={l.es} en={l.en} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="nav__lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="es" aria-pressed="true" lang="es" title="Español">ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+
+    <button
+      type="button"
+      class="nav__toggle"
+      data-nav-toggle
+      aria-expanded="false"
+      aria-controls="nav-list"
+      aria-label="Abrir menú"
+      data-es-aria-label="Abrir menú"
+      data-en-aria-label="Open menu"
+    >
+      <span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 14px;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
+    pointer-events: none;
+  }
+
+  .nav__bar {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 999px;
+    background: rgb(241 241 241 / 0.78);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgb(0 116 229 / 0.14);
+    box-shadow: 0 8px 28px -12px rgb(0 40 90 / 0.28);
+    font-family: var(--font-montserrat);
+  }
+
+  .nav__mark {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-brand);
+    color: #fff;
+    font: 400 26px/1 var(--font-oleo);
+    text-decoration: none;
+    transition: rotate 0.5s var(--ease-spring);
+  }
+
+  .nav__mark:hover {
+    rotate: -12deg;
+  }
+
+  .nav__links {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav__links a {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    color: var(--color-brand);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .nav__num {
+    display: none;
+    font-size: 11px;
+    opacity: 0.6;
+  }
+
+  .nav__links a:hover {
+    background: rgb(0 116 229 / 0.1);
+  }
+
+  .nav__links a.is-active {
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  .nav__lang {
+    display: flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgb(0 116 229 / 0.1);
+  }
+
+  .nav__lang button {
+    min-width: 38px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-brand);
+    font: 700 12px/1 var(--font-montserrat);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .nav__lang button[aria-pressed="true"] {
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  .nav a:focus-visible,
+  .nav button:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  .nav__toggle {
+    display: none;
+  }
+
+  /* Móvil / tablet */
+  @media (max-width: 899px) {
+    .nav__bar {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      justify-content: space-between;
+    }
+
+    .nav__lang {
+      margin-left: auto;
+    }
+
+    .nav__toggle {
+      display: grid;
+      place-content: center;
+      gap: 6px;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--color-brand);
+      cursor: pointer;
+    }
+
+    .nav__toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: #fff;
+      transition:
+        translate 0.3s ease,
+        rotate 0.3s ease;
+    }
+
+    .nav__toggle[aria-expanded="true"] span:first-child {
+      translate: 0 4px;
+      rotate: 45deg;
+    }
+
+    .nav__toggle[aria-expanded="true"] span:last-child {
+      translate: 0 -4px;
+      rotate: -45deg;
+    }
+
+    .nav__links {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      padding: 8px;
+      border-radius: 24px;
+      background: rgb(241 241 241 / 0.96);
+      border: 1px solid rgb(0 116 229 / 0.14);
+      box-shadow: 0 18px 40px -16px rgb(0 40 90 / 0.35);
+      opacity: 0;
+      translate: 0 -8px;
+      visibility: hidden;
+      transition:
+        opacity 0.25s ease,
+        translate 0.35s var(--ease-out-expo),
+        visibility 0s linear 0.35s;
+    }
+
+    .nav__links.is-open {
+      opacity: 1;
+      translate: 0 0;
+      visibility: visible;
+      transition:
+        opacity 0.25s ease,
+        translate 0.35s var(--ease-out-expo);
+    }
+
+    .nav__links a {
+      padding: 14px 16px;
+      font-size: 17px;
+    }
+
+    .nav__num {
+      display: inline;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav__links {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>("[data-nav]");
+
+  if (nav) {
+    const list = nav.querySelector<HTMLElement>("[data-nav-list]")!;
+    const toggle = nav.querySelector<HTMLButtonElement>("[data-nav-toggle]")!;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>("[data-nav-link]")];
+
+    const label = (open: boolean) => {
+      const en = document.documentElement.lang === "en";
+      return open ? (en ? "Close menu" : "Cerrar menú") : en ? "Open menu" : "Abrir menú";
+    };
+    const setOpen = (open: boolean) => {
+      list.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", label(open));
+      toggle.dataset.esAriaLabel = open ? "Cerrar menú" : "Abrir menú";
+      toggle.dataset.enAriaLabel = open ? "Close menu" : "Open menu";
+    };
+
+    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    links.forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && list.classList.contains("is-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!nav.contains(e.target as Node)) setOpen(false);
+    });
+
+    // Sección visible → enlace activo
+    const sections = links
+      .map((a) => document.getElementById(a.dataset.navLink!))
+      .filter((s): s is HTMLElement => !!s);
+    const visible = new Map<string, number>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) visible.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
+        let best = "";
+        let max = 0;
+        for (const [id, r] of visible) if (r > max) [best, max] = [id, r];
+        links.forEach((a) => {
+          const on = a.dataset.navLink === best;
+          a.classList.toggle("is-active", on);
+          if (on) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      },
+      { rootMargin: "-30% 0px -50% 0px", threshold: [0, 0.01, 0.25, 0.5, 0.75, 1] },
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+</script>
