@@ -19,6 +19,14 @@ const cardText: Record<string, { n: string; es: [string, string]; en: [string, s
   "04": { n: "04.", es: ["Motion", "Graphics"], en: ["Motion", "Graphics"], c: [50.1, 53] },
   "05": { n: "05.", es: ["Diseño", "Interactivo"], en: ["Interactive", "Design"], c: [50.3, 53] },
 };
+// Versión celular: papeles recortados al mismo tamaño (card-0N-m.png, 682 × 513)
+const mobileCenter: Record<string, [number, number]> = {
+  "01": [51.6, 53.8],
+  "02": [50.4, 52.5],
+  "03": [50, 52.5],
+  "04": [50.1, 52.5],
+  "05": [50.4, 52.5],
+};
 const alts: Record<string, { es: string; en: string }> = {
   "01": { es: "01. Diseño UX/UI", en: "01. UX/UI Design" },
   "02": { es: "02. Desarrollo Frontend", en: "02. Frontend Development" },
@@ -167,18 +175,18 @@ const alts: Record<string, { es: string; en: string }> = {
         <span class="block font-nelphim text-[26px] leading-none"><T es="Lo que" en="What I" /></span>
         <span class="block font-borscha text-[52px] leading-[1] font-bold"><T es="Ofrezco" en="Bring" /></span>
       </h2>
-      <ul class="m-0 mt-10 grid list-none grid-cols-1 gap-y-12 p-0">
+      <ul class="m-0 mt-10 grid list-none grid-cols-1 gap-y-4 p-0">
         {
           ["01", "02", "03", "04", "05"].map((n, i) => (
             <li class:list={["relative w-[82%] max-w-[340px]", i % 2 ? "ml-auto mr-[2%]" : "mr-auto ml-[2%]"]} data-reveal="pop" style={`--d: ${i * 60}ms`}>
-              <div class="card-paper relative aspect-[385/304] w-full" style={`rotate: ${[-6, 4, -3, 5, -4][i]}deg`} role="img" aria-label={alts[n].es} data-es-aria-label={alts[n].es} data-en-aria-label={alts[n].en}>
-                <img src={`/assets/bring/card-${n}-blank.png`} alt="" class="absolute inset-0 size-full max-w-none" />
-                <span aria-hidden="true" class="card-text card-text--md" style={`left: ${cardText[n].c[0]}%; top: ${cardText[n].c[1]}%`}>
+              <div class="card-paper relative aspect-[682/513] w-full" style={`rotate: ${[-4, 3, -3, 4, -2][i]}deg`} role="img" aria-label={alts[n].es} data-es-aria-label={alts[n].es} data-en-aria-label={alts[n].en}>
+                <img src={`/assets/bring/card-${n}-m.png`} alt="" class="absolute inset-0 size-full max-w-none" />
+                <span aria-hidden="true" class="card-text card-text--md" style={`left: ${mobileCenter[n][0]}%; top: ${mobileCenter[n][1]}%`}>
                   <b>{cardText[n].n}</b>
                   <T><Fragment slot="es">{cardText[n].es[0]}<br />{cardText[n].es[1]}</Fragment><Fragment slot="en">{cardText[n].en[0]}<br />{cardText[n].en[1]}</Fragment></T>
                 </span>
               </div>
-              <img src={pin} alt="" class="pointer-events-none absolute -top-8 left-1/2 w-[26%] max-w-none -translate-x-1/2" />
+              <img src={pin} alt="" class="pointer-events-none absolute -top-6 left-1/2 w-[22%] max-w-none -translate-x-1/2" />
             </li>
           ))
         }
