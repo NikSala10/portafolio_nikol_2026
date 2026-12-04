@@ -25,7 +25,7 @@ const FAN_SCALE = 300.36 / 344.486; // marcos del abanico vs. marcos del collage
 const SCROLL_START = 0.4; // empieza cuando al collage le faltan 0.4 viewports para asomar (carpeta a media pantalla)
 const SCROLL_RANGE = 1.2; // alturas de viewport que dura todo el efecto
 const SPAN = 0.44; // parte del tramo que ocupa cada foto
-const STAGGER = 0.07; // desfase entre fotos
+const STAGGER = 0.05; // desfase entre fotos
 const LIFT_PART = 0.3; // parte del recorrido de cada foto dedicada a salir de la carpeta
 
 // Física
@@ -75,6 +75,8 @@ if (zone && !reduceMotion) {
     // Centro final en el collage y centro en la carpeta (en coordenadas del
     // collage, teniendo en cuenta la escala de la carpeta)
     const final = { x: num(el, "cx"), y: num(el, "cy") };
+    // La foto del collage puede mostrarse más pequeña que su exportación
+    const elScale = Number(el.dataset.scale) || 1;
     const inFolder = folderToPage(num(fan, "cx"), num(fan, "cy"));
 
     // Cuánto subir (en coordenadas de la carpeta) para quedar fuera de ella
@@ -101,6 +103,7 @@ if (zone && !reduceMotion) {
         sway: (rand(i + 13) - 0.5) * 2,
         // Las fotos que quedan más arriba en el collage caen primero
         rank: final.y + rand(i + 17) * 220,
+        startScale: (FAN_SCALE * folderScale) / elScale,
         k,
         c: 2 * DAMPING_RATIO * Math.sqrt(k),
         pos: 0,
@@ -145,13 +148,18 @@ if (zone && !reduceMotion) {
       p.handoffRot * (1 - easeOutCubic(v)) +
       Math.sin(v * Math.PI * 2.5) * FLUTTER * p.sway * airborne +
       clamp(p.vel * p.side * AIR_TILT, -12, 12) * smooth(clamp(v * 5)) * clamp(airborne * 4);
-    const scale = lerp(FAN_SCALE * folderScale, 1, easeOutCubic(v)) + DEPTH * Math.sin(Math.PI * v);
+    const scale = lerp(p.startScale, 1, easeOutCubic(v)) + DEPTH * Math.sin(Math.PI * v);
 
     p.el.style.transform = `translate(${(x - p.final.x).toFixed(2)}px, ${(y - p.final.y).toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
   };
 
   // Objetivo de cada foto según el scroll
   const readScroll = () => {
+    // En pantallas pequeñas la mesa se oculta (lista móvil): las fotos se quedan en la carpeta
+    if (!zone.offsetParent) {
+      for (const p of photos) p.target = 0;
+      return;
+    }
     const vh = window.innerHeight;
     const progress = (vh * (1 + SCROLL_START) - zone.getBoundingClientRect().top) / (vh * SCROLL_RANGE);
     for (const p of photos) p.target = clamp((progress - p.start) / SPAN);

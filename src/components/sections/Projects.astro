@@ -1,6 +1,7 @@
 ---
 import Polaroid from "../Polaroid.astro";
 import SplitText from "../SplitText.astro";
+import T from "../T.astro";
 
 // Figma: "Projects" (513:1459) — 1440 × 1003
 // Abanico de polaroids dentro de la carpeta (orden de capas = orden del array).
@@ -18,10 +19,10 @@ const fan = [
   { id: "sun", src: "fan-sun.png", alt: "Here comes the sun", box: [296.76, 433.29, 370.123, 338.06], natural: [837, 773], rot: -22.91 },
   { id: "calimatch", src: "fan-calimatch.png", alt: "CaliMatch", box: [624.83, 292.87, 337.858, 289.095], natural: [773, 675], rot: 10.12 },
   { id: "uxui", src: "fan-uxui.png", alt: "El Jardín de Eva — UX for e-commerce wellness", box: [587.81, 402.66, 347.274, 302.356], natural: [791, 702], rot: 13.21 },
-] as const;
+];
 
 // Tamaño de la carpeta con sus fotos (1 = tamaño del diseño). Escala desde el
-// centro de la carpeta; scripts/polaroid-drop.ts lee este valor.
+// centro de la carpeta. La animación vive en scripts/folder.ts.
 const FOLDER_SCALE = 0.72;
 const FOLDER_ORIGIN = [710, 560];
 ---
@@ -30,11 +31,12 @@ const FOLDER_ORIGIN = [710, 560];
   id="proyectos"
   class="artboard h-[1003px] overflow-hidden bg-paper"
   data-node-id="513:1459"
-  style={`--folder-scale: ${FOLDER_SCALE}`}
+  data-crop
+  style={`--folder-scale: ${FOLDER_SCALE}; --crop-x: 140; --crop-w: 1180`}
 >
   <h2 class="m-0 font-normal text-brand">
-    <span data-reveal class="absolute top-[84px] left-[168px] w-[575px] font-nelphim whitespace-nowrap text-[42.897px] leading-normal">Una colección de ideas</span>
-    <span class="absolute top-[131px] left-[168px] w-[805px] font-borscha text-[64px] leading-normal font-bold whitespace-nowrap"><SplitText text="convertidas en proyectos" delay={200} step={28} /></span>
+    <span data-reveal class="absolute top-[84px] left-[168px] w-[575px] font-nelphim whitespace-nowrap text-[42.897px] leading-normal"><T es="Una colección de ideas" en="A collection of ideas" /></span>
+    <span class="absolute top-[131px] left-[168px] w-[805px] font-borscha text-[64px] leading-normal font-bold whitespace-nowrap"><SplitText text="convertidas en proyectos" en="turned into projects" delay={200} step={28} /></span>
   </h2>
 
   <img src="/assets/projects/dashed-line.svg" alt="" data-reveal="draw" style="--d: 400ms" width="786" height="2" class="absolute top-[82px] left-[720px] max-w-none" />
@@ -75,8 +77,8 @@ const FOLDER_ORIGIN = [710, 560];
         <Polaroid
           src={`/assets/projects/${p.src}`}
           alt={p.alt}
-          box={[...p.box]}
-          natural={[...p.natural]}
+          box={[p.box[0], p.box[1], p.box[2], p.box[3]]}
+          natural={[p.natural[0], p.natural[1]]}
           hover="peek"
           role={"ghost" in p ? "ghost" : "fan"}
           id={p.id}
@@ -85,7 +87,7 @@ const FOLDER_ORIGIN = [710, 560];
       ))
     }
 
-    <div class="absolute top-[422px] left-[413px] h-[370.117px] w-[594px] -scale-x-100">
+    <div data-folder-front class="absolute top-[422px] left-[413px] h-[370.117px] w-[594px] origin-bottom -scale-x-100">
       <img
         src="/assets/projects/folder-front.svg"
         alt=""
@@ -98,3 +100,7 @@ const FOLDER_ORIGIN = [710, 560];
 
   <img src="/assets/shared/star-teal.png" alt="" class="absolute top-[648px] left-[66px] h-[263px] w-[243px] max-w-none animate-float-slow object-cover" />
 </section>
+
+<script>
+  import "../../scripts/folder.ts";
+</script>
