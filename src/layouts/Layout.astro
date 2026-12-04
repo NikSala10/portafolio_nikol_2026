@@ -27,8 +27,10 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} data-es-content={description} data-en-content={descriptionEn} />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.svg" />
+    <!-- ?v=2 obliga al navegador a descargar el favicon nuevo (la "N" del logo) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <title>{title}</title>
     <script is:inline>
       // Escala del lienzo de 1440px al ancho real del viewport.
