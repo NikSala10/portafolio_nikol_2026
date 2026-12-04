@@ -1,5 +1,6 @@
 ---
 import SplitText from "../SplitText.astro";
+import T from "../T.astro";
 
 // Figma: "What I bring" (422:1539) — 1440 × 859
 
@@ -8,9 +9,27 @@ const toolbarLeft = ["tb-5", "tb-6"];
 
 // Pin de estrella que sujeta cada tarjeta (las tarjetas traen el texto en la imagen)
 const pin = "/assets/shared/star-pin.png";
+
+// Las tarjetas son papeles sin texto (card-0N-blank.png); el texto va encima
+// en HTML para poder traducirlo. `c` = centro del texto en % de la imagen.
+const cardText: Record<string, { n: string; es: [string, string]; en: [string, string]; c: [number, number] }> = {
+  "01": { n: "01.", es: ["Diseño", "UX/UI"], en: ["UX/UI", "Design"], c: [51.4, 54.5] },
+  "02": { n: "02.", es: ["Desarrollo", "Frontend"], en: ["Frontend", "Development"], c: [50.3, 53] },
+  "03": { n: "03.", es: ["Edición", "de Video"], en: ["Video", "Editing"], c: [50, 53] },
+  "04": { n: "04.", es: ["Motion", "Graphics"], en: ["Motion", "Graphics"], c: [50.1, 53] },
+  "05": { n: "05.", es: ["Diseño", "Interactivo"], en: ["Interactive", "Design"], c: [50.3, 53] },
+};
+const alts: Record<string, { es: string; en: string }> = {
+  "01": { es: "01. Diseño UX/UI", en: "01. UX/UI Design" },
+  "02": { es: "02. Desarrollo Frontend", en: "02. Frontend Development" },
+  "03": { es: "03. Edición de Video", en: "03. Video Editing" },
+  "04": { es: "04. Motion Graphics", en: "04. Motion Graphics" },
+  "05": { es: "05. Diseño Interactivo", en: "05. Interactive Design" },
+};
 ---
 
-<section id="servicios" class="artboard h-[859px] overflow-hidden bg-paper" data-node-id="422:1539">
+<div id="servicios">
+<section class="artboard h-[859px] overflow-hidden bg-paper max-lg:hidden" data-node-id="422:1539">
   <img
     src="/assets/bring/blob-purple.svg"
     alt=""
@@ -65,20 +84,44 @@ const pin = "/assets/shared/star-pin.png";
 
   <!-- Tarjetas -->
   <div data-reveal="pop" style="--d: 0ms" class="absolute top-[234px] left-[233px] flex h-[343.087px] w-[402.579px] items-center justify-center">
-    <img src="/assets/bring/card-01.png" alt="01. UX/UI Design" class="h-[268px] w-[349px] max-w-none shrink-0 rotate-[-13.71deg] object-cover transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" />
+    <div class="card-paper relative h-[268px] w-[349px] max-w-none shrink-0 rotate-[-13.71deg] transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" role="img" aria-label={alts["01"].es} data-es-aria-label={alts["01"].es} data-en-aria-label={alts["01"].en}>
+      <img src="/assets/bring/card-01-blank.png" alt="" class="absolute inset-0 size-full max-w-none" />
+      <span aria-hidden="true" class="card-text" style={`left: ${cardText["01"].c[0]}%; top: ${cardText["01"].c[1]}%`}>
+        <b>{cardText["01"].n}</b>
+        <T><Fragment slot="es">{cardText["01"].es[0]}<br />{cardText["01"].es[1]}</Fragment><Fragment slot="en">{cardText["01"].en[0]}<br />{cardText["01"].en[1]}</Fragment></T>
+      </span>
+    </div>
   </div>
   <div data-reveal="pop" style="--d: 300ms" class="absolute top-[476px] left-[385px]">
-    <img src="/assets/bring/card-04.png" alt="04. Motion Graphics" class="block h-[304px] w-[385px] max-w-none object-cover transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" />
+    <div class="card-paper relative block h-[304px] w-[385px] max-w-none transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" role="img" aria-label={alts["04"].es} data-es-aria-label={alts["04"].es} data-en-aria-label={alts["04"].en}>
+      <img src="/assets/bring/card-04-blank.png" alt="" class="absolute inset-0 size-full max-w-none" />
+      <span aria-hidden="true" class="card-text" style={`left: ${cardText["04"].c[0]}%; top: ${cardText["04"].c[1]}%`}>
+        <b>{cardText["04"].n}</b>
+        <T><Fragment slot="es">{cardText["04"].es[0]}<br />{cardText["04"].es[1]}</Fragment><Fragment slot="en">{cardText["04"].en[0]}<br />{cardText["04"].en[1]}</Fragment></T>
+      </span>
+    </div>
   </div>
   <div data-reveal="pop" style="--d: 150ms" class="absolute top-[246.19px] left-[562.89px] flex h-[319.623px] w-[397.213px] items-center justify-center">
-    <img src="/assets/bring/card-02.png" alt="02. Frontend Development" class="h-[304px] w-[385px] max-w-none shrink-0 rotate-[-2.36deg] object-cover transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" />
+    <div class="card-paper relative h-[304px] w-[385px] max-w-none shrink-0 rotate-[-2.36deg] transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" role="img" aria-label={alts["02"].es} data-es-aria-label={alts["02"].es} data-en-aria-label={alts["02"].en}>
+      <img src="/assets/bring/card-02-blank.png" alt="" class="absolute inset-0 size-full max-w-none" />
+      <span aria-hidden="true" class="card-text" style={`left: ${cardText["02"].c[0]}%; top: ${cardText["02"].c[1]}%`}>
+        <b>{cardText["02"].n}</b>
+        <T><Fragment slot="es">{cardText["02"].es[0]}<br />{cardText["02"].es[1]}</Fragment><Fragment slot="en">{cardText["02"].en[0]}<br />{cardText["02"].en[1]}</Fragment></T>
+      </span>
+    </div>
   </div>
   <div class="absolute top-[252.71px] left-[662.81px] flex h-[135.128px] w-[132.255px] items-center justify-center">
     <img src={pin} alt="" data-reveal="pop" style="--d: 810ms" class="hover:animate-wiggle h-[130px] w-[127px] max-w-none shrink-0 rotate-[-2.36deg] object-cover" />
   </div>
   <img src={pin} alt="" data-reveal="pop" style="--d: 920ms" class="hover:animate-wiggle absolute top-[260px] left-[344px] h-[130px] w-[127px] max-w-none object-cover" />
   <div data-reveal="pop" style="--d: 450ms" class="absolute top-[421.53px] left-[658.95px] flex h-[412.934px] w-[463.091px] items-center justify-center">
-    <img src="/assets/bring/card-05.png" alt="05. Interactive Design" class="h-[304px] w-[385px] max-w-none shrink-0 rotate-[-19.03deg] object-cover transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" />
+    <div class="card-paper relative h-[304px] w-[385px] max-w-none shrink-0 rotate-[-19.03deg] transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" role="img" aria-label={alts["05"].es} data-es-aria-label={alts["05"].es} data-en-aria-label={alts["05"].en}>
+      <img src="/assets/bring/card-05-blank.png" alt="" class="absolute inset-0 size-full max-w-none" />
+      <span aria-hidden="true" class="card-text" style={`left: ${cardText["05"].c[0]}%; top: ${cardText["05"].c[1]}%`}>
+        <b>{cardText["05"].n}</b>
+        <T><Fragment slot="es">{cardText["05"].es[0]}<br />{cardText["05"].es[1]}</Fragment><Fragment slot="en">{cardText["05"].en[0]}<br />{cardText["05"].en[1]}</Fragment></T>
+      </span>
+    </div>
   </div>
   <img src={pin} alt="" data-reveal="pop" style="--d: 1030ms" class="hover:animate-wiggle absolute top-[477px] left-[496px] h-[130px] w-[127px] max-w-none object-cover" />
   <img src={pin} alt="" data-reveal="pop" style="--d: 1140ms" class="hover:animate-wiggle absolute top-[477px] left-[786px] h-[130px] w-[127px] max-w-none object-cover" />
@@ -86,12 +129,18 @@ const pin = "/assets/shared/star-pin.png";
   <!-- Título -->
   <div data-reveal class="absolute top-[116px] left-[588px] h-[65px] w-[264px] rounded-[26.066px] bg-white/20"></div>
   <h2 class="m-0 font-normal">
-    <span data-reveal style="--d: 100ms" class="absolute top-[122px] left-[646px] font-nelphim text-[42.897px] leading-normal whitespace-nowrap text-brand">What I</span>
-    <span class="absolute top-[173px] left-[595px] font-borscha text-[96px] leading-normal font-bold whitespace-nowrap text-brand"><SplitText text="Bring" delay={250} step={70} /></span>
+    <span data-reveal style="--d: 100ms" class="absolute top-[122px] left-[720px] -translate-x-1/2 font-nelphim text-[42.897px] leading-normal whitespace-nowrap text-brand"><T es="Lo que" en="What I" /></span>
+    <span class="absolute top-[173px] left-[720px] -translate-x-1/2 font-borscha text-[96px] leading-normal font-bold whitespace-nowrap text-brand"><SplitText text="Ofrezco" en="Bring" delay={250} step={70} /></span>
   </h2>
 
   <div data-reveal="pop" style="--d: 600ms" class="absolute top-[207px] left-[842px] flex h-[398.288px] w-[453.843px] items-center justify-center">
-    <img src="/assets/bring/card-03.png" alt="03. Video Editing" class="h-[304px] w-[385px] max-w-none shrink-0 rotate-[15.99deg] object-cover transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" />
+    <div class="card-paper relative h-[304px] w-[385px] max-w-none shrink-0 rotate-[15.99deg] transition-[translate,scale,filter] duration-500 ease-spring hover:-translate-y-4 hover:scale-105 hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.18)]" role="img" aria-label={alts["03"].es} data-es-aria-label={alts["03"].es} data-en-aria-label={alts["03"].en}>
+      <img src="/assets/bring/card-03-blank.png" alt="" class="absolute inset-0 size-full max-w-none" />
+      <span aria-hidden="true" class="card-text" style={`left: ${cardText["03"].c[0]}%; top: ${cardText["03"].c[1]}%`}>
+        <b>{cardText["03"].n}</b>
+        <T><Fragment slot="es">{cardText["03"].es[0]}<br />{cardText["03"].es[1]}</Fragment><Fragment slot="en">{cardText["03"].en[0]}<br />{cardText["03"].en[1]}</Fragment></T>
+      </span>
+    </div>
   </div>
   <img src={pin} alt="" data-reveal="pop" style="--d: 1250ms" class="hover:animate-wiggle absolute top-[249px] left-[1032px] h-[130px] w-[127px] max-w-none object-cover" />
 
@@ -103,3 +152,71 @@ const pin = "/assets/shared/star-pin.png";
     class="absolute top-[192.83px] left-[865.25px] max-w-none animate-float"
   />
 </section>
+
+<!-- Celular -->
+<section class="relative overflow-hidden bg-paper px-5 pt-14 pb-16 lg:hidden" aria-labelledby="bring-m-title">
+  <img src="/assets/bring/blob-purple.svg" alt="" class="pointer-events-none absolute -top-[30%] -right-[40%] w-[110%] max-w-none" />
+  <div class="relative mx-auto max-w-[620px] overflow-hidden rounded-[16px] bg-[#f6f5f3] shadow-[3px_4px_14px_rgba(0,0,0,0.18)]">
+    <div class="flex h-[30px] items-center gap-[6px] border-b border-black/5 px-3" aria-hidden="true">
+      <span class="size-[9px] rounded-full bg-[#ff5f57]"></span><span class="size-[9px] rounded-full bg-[#febc2e]"></span><span class="size-[9px] rounded-full bg-[#28c840]"></span>
+      <span class="ml-3 rounded-[5px] bg-black/5 px-3 py-[2px] font-sans text-[10px] text-[#4c4c4c]">figma.com</span>
+    </div>
+    <img src="/assets/bring/paper.webp" alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover opacity-35 mix-blend-multiply" />
+    <div class="relative px-4 pt-8 pb-10">
+      <h2 id="bring-m-title" class="m-0 text-center font-normal text-brand">
+        <span class="block font-nelphim text-[30px] leading-none"><T es="Lo que" en="What I" /></span>
+        <span class="block font-borscha text-[64px] leading-[1] font-bold"><T es="Ofrezco" en="Bring" /></span>
+      </h2>
+      <ul class="m-0 mt-8 grid list-none grid-cols-2 gap-x-2 gap-y-6 p-0">
+        {
+          ["01", "02", "03", "04", "05"].map((n, i) => (
+            <li class:list={["relative", i === 4 && "col-span-2 mx-auto w-1/2"]} data-reveal="pop" style={`--d: ${i * 90}ms`}>
+              <div class="card-paper relative aspect-[385/304] w-full" style={`rotate: ${[-6, 4, -3, 5, -4][i]}deg`} role="img" aria-label={alts[n].es} data-es-aria-label={alts[n].es} data-en-aria-label={alts[n].en}>
+                <img src={`/assets/bring/card-${n}-blank.png`} alt="" class="absolute inset-0 size-full max-w-none" />
+                <span aria-hidden="true" class="card-text card-text--sm" style={`left: ${cardText[n].c[0]}%; top: ${cardText[n].c[1]}%`}>
+                  <b>{cardText[n].n}</b>
+                  <T><Fragment slot="es">{cardText[n].es[0]}<br />{cardText[n].es[1]}</Fragment><Fragment slot="en">{cardText[n].en[0]}<br />{cardText[n].en[1]}</Fragment></T>
+                </span>
+              </div>
+              <img src={pin} alt="" class="pointer-events-none absolute -top-5 left-1/2 w-[34%] max-w-none -translate-x-1/2" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+  .card-text {
+    position: absolute;
+    translate: -50% -50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    color: #fff;
+    font-family: var(--font-montserrat);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .card-text--sm {
+    font-size: 12.5px;
+  }
+
+  .card-text--sm b {
+    font-size: 22px !important;
+  }
+
+  .card-text b {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+</style>
