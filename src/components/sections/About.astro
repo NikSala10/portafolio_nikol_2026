@@ -202,30 +202,31 @@ const buckleClip = `polygon(${toLayer([...cut, [0, 994], [1440, 994]])})`;
 <section class="relative overflow-hidden bg-paper px-5 pt-2 pb-16 lg:hidden" aria-label="Sobre mí" data-es-aria-label="Sobre mí" data-en-aria-label="About me">
   <img src="/assets/about/blob-purple.svg" alt="" class="pointer-events-none absolute top-[35%] -left-[60%] w-[120%] max-w-none animate-drift" />
 
-  <!-- Carnet derecho, colgando de la cinta (la cinta se desvanece hacia arriba) -->
-  <div class="relative mx-auto w-[100%] max-w-[440px] translate-x-[13%]" data-reveal="pop">
+  <!-- Carnet grande, colgando del gancho (la cinta se desvanece hacia arriba) -->
+  <div class="relative mx-auto w-[76%] max-w-[340px]" data-reveal="pop">
     <img
-      src="/assets/about/badge-mobile.webp"
+      src="/assets/about/badge-card.webp"
       alt="Carnet de Nikol Salamanca, Designer"
       data-es-alt="Carnet de Nikol Salamanca, Designer"
       data-en-alt="Nikol Salamanca's ID badge, Designer"
-      width="862"
-      height="1400"
-      class="relative block w-full origin-[42%_8%] animate-[badge-sway_5s_ease-in-out_infinite] [mask-image:linear-gradient(to_bottom,transparent,#000_16%)]"
+      width="599"
+      height="1300"
+      class="relative block w-full origin-[55%_4%] animate-[badge-sway_5s_ease-in-out_infinite] [mask-image:linear-gradient(to_bottom,transparent,#000_12%)]"
     />
-    <img src="/assets/shared/star-blue.png" alt="" class="absolute top-[40%] left-[-8%] w-[14%] max-w-none animate-float" />
-    <img src="/assets/shared/star-purple.png" alt="" class="absolute right-[16%] bottom-[-3%] w-[14%] max-w-none animate-spin-slow" />
+    <img src="/assets/shared/star-blue.png" alt="" class="absolute top-[30%] -left-[16%] w-[17%] max-w-none animate-float" />
+    <img src="/assets/shared/star-purple.png" alt="" class="absolute -right-[14%] bottom-[10%] w-[18%] max-w-none animate-spin-slow" />
   </div>
 
   <!-- Carpeta con la presentación -->
   <div class="relative mx-auto mt-8 max-w-[560px]" data-reveal style="--d: 150ms">
     <img src="/assets/about/folder.svg" alt="" class="absolute inset-0 size-full max-w-none" />
-    <div class="relative pt-12 pr-[15%] pb-12 pl-7 text-white">
+    <!-- Zona segura de la carpeta: deja libre la pestaña de arriba y las hojas que asoman a la derecha -->
+    <div class="relative pt-16 pr-[19%] pb-14 pl-[10%] text-white">
       <p class="m-0 font-nelphim text-[22px] leading-none"><T es="Estudiante de" en="Student of" /></p>
-      <h2 class="m-0 mt-2 font-borscha text-[30px] leading-[1] font-bold">
+      <h2 class="m-0 mt-3 font-borscha text-[30px] leading-[1.02] font-bold">
         <T es="Diseño de Medios Interactivos" en="Interactive Media Design" />
       </h2>
-      <p class="m-0 mt-4 font-montserrat text-[15px] leading-[1.55]">
+      <p class="m-0 mt-5 font-montserrat text-[15px] leading-[1.65]">
         <T>
           <Fragment slot="es">Transformo ideas en <strong class="font-semibold">soluciones visuales y digitales que comunican, conectan y generan experiencias con propósito.</strong> Tengo experiencia en diseño gráfico, branding, diseño editorial, motion graphics, edición de video y diseño de interfaces en Figma, junto con conocimientos en UI/UX, diseño de interacción y desarrollo frontend.</Fragment>
           <Fragment slot="en">I turn ideas into <strong class="font-semibold">visual and digital solutions that communicate, connect and create meaningful experiences.</strong> I have experience in graphic design, branding, editorial design, motion graphics, video editing and interface design in Figma, along with knowledge of UI/UX, interaction design and frontend development.</Fragment>
