@@ -67,29 +67,34 @@ const icon =
   </ul>
 </section>
 
-<!-- Celular -->
-<section class="relative overflow-hidden bg-paper px-5 pt-16 pb-14 lg:hidden" aria-labelledby="sw-m-title">
-  <img src="/assets/about/blob-orange.svg" alt="" class="pointer-events-none absolute top-6 -left-16 w-[180px] max-w-none animate-float-slow" />
-  <img src="/assets/about/blob-orange.svg" alt="" class="pointer-events-none absolute bottom-0 -right-16 w-[180px] max-w-none animate-float-slow [animation-delay:-4s]" />
-  <h2 id="sw-m-title" class="relative m-0 text-center font-montserrat text-[34px] font-semibold text-brand">Software</h2>
-  <ul class="relative m-0 mx-auto mt-5 flex max-w-[340px] list-none flex-wrap justify-center gap-[12px] rounded-[20px] bg-white/30 p-4">
+<!-- Celular: una sola fila que se desliza de lado -->
+<section class="relative overflow-hidden bg-paper pt-14 pb-12 lg:hidden" aria-labelledby="sw-m-title">
+  <img src="/assets/about/blob-orange.svg" alt="" class="pointer-events-none absolute top-4 -left-16 w-[170px] max-w-none animate-float-slow" />
+  <img src="/assets/about/blob-orange.svg" alt="" class="pointer-events-none absolute -right-16 bottom-0 w-[170px] max-w-none animate-float-slow [animation-delay:-4s]" />
+  <h2 id="sw-m-title" class="relative m-0 px-5 text-center font-montserrat text-[28px] font-semibold text-brand">Software</h2>
+  <ul
+    class="relative m-0 mt-5 flex list-none items-center gap-[10px] overflow-x-auto px-6 py-3 [&>li:first-child]:ml-auto [&>li:last-child]:mr-auto [scrollbar-width:none] [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] [&::-webkit-scrollbar]:hidden"
+    aria-label="Herramientas"
+    data-es-aria-label="Herramientas"
+    data-en-aria-label="Tools"
+  >
     {
       software.map(({ src, name }) => (
-        <li class="size-[44px]">
+        <li class="size-[40px] shrink-0">
           <img src={src} alt={name} title={name} class="block size-full max-w-none" />
         </li>
       ))
     }
-    <li aria-hidden="true" class="basis-full"></li>
+    <li aria-hidden="true" class="mx-1 h-[28px] w-[2px] shrink-0 rounded-full bg-brand/20"></li>
     {
       code.map(({ label, name }) => (
-        <li class="size-[44px]">
+        <li class="size-[40px] shrink-0">
           <span
             role="img"
             aria-label={name}
             class:list={[
-              "grid size-full place-items-center rounded-[10px] bg-[#2b88e2] font-montserrat font-bold text-[#fff6ed]",
-              label.length > 3 ? "text-[11px]" : label === "⚛" ? "text-[22px]" : "text-[14px]",
+              "grid size-full place-items-center rounded-[9px] bg-[#2b88e2] font-montserrat font-bold text-[#fff6ed]",
+              label.length > 3 ? "text-[10px]" : label === "⚛" ? "text-[20px]" : "text-[13px]",
             ]}
           >
             {label}

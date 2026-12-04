@@ -49,35 +49,22 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 
-<!-- Celular -->
-<footer class="bg-sky text-white lg:hidden">
-  <div class="mx-auto max-w-[620px] px-6 pt-10 pb-8">
-    <h2 class="m-0 font-borscha text-[28px] font-bold"><T es="Contáctame" en="Contact me" /></h2>
-    <a href={`mailto:${email}`} class="mt-2 flex items-center gap-2 font-montserrat text-[16px] font-semibold text-white no-underline break-all">
-      <img src="/assets/footer/mail.svg" alt="" class="h-[18px] w-[24px] shrink-0" />{email}
-    </a>
-    <h2 class="m-0 mt-7 font-borscha text-[28px] font-bold"><T es="Redes" en="Socials" /></h2>
-    <div class="mt-3 flex items-center gap-[22px]">
-      <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="block transition-[translate,scale,rotate] duration-300 ease-spring hover:-translate-y-1.5 hover:scale-115 hover:-rotate-6">
-        <img src="/assets/footer/linkedin.svg" alt="" class="block size-[37px]" />
-      </a>
-      <a href={behance} target="_blank" rel="noopener noreferrer" aria-label="Behance" class="block transition-[translate,scale,rotate] duration-300 ease-spring hover:-translate-y-1.5 hover:scale-115 hover:-rotate-6">
-        <img src="/assets/footer/behance.svg" alt="" class="block size-[37px]" />
-      </a>
-      <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="relative block size-[37px] transition-[translate,scale,rotate] duration-300 ease-spring hover:-translate-y-1.5 hover:scale-115 hover:-rotate-6">
-        <span class="absolute top-[5px] left-[3px] h-[25px] w-[30px] bg-white"></span>
-        <img src="/assets/footer/github-bg.svg" alt="" class="absolute inset-0 size-[37px]" />
-        <img
-          src="/assets/footer/github.svg"
-          alt=""
-          class="absolute top-[6px] left-[6px] h-[23.408px] w-[24px]"
-          style="mask: url('/assets/footer/github-mask.svg') no-repeat 0 0 / 24px 24px"
-        />
-      </a>
-    </div>
+<!-- Celular: simple y centrado -->
+<footer class="bg-sky text-center text-white lg:hidden">
+  <div class="px-6 pt-10 pb-7">
+    <h2 class="m-0 font-borscha text-[24px] font-bold"><T es="Contáctame" en="Contact me" /></h2>
+    <a href={`mailto:${email}`} class="mt-2 inline-block font-montserrat text-[15px] font-semibold text-white no-underline break-all">{email}</a>
+    <ul class="m-0 mt-5 flex list-none items-center justify-center gap-5 p-0">
+      <li><a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="block"><img src="/assets/footer/linkedin.svg" alt="" class="block size-[28px]" /></a></li>
+      <li><a href={behance} target="_blank" rel="noopener noreferrer" aria-label="Behance" class="block"><img src="/assets/footer/behance.svg" alt="" class="block size-[28px]" /></a></li>
+      <li>
+        <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="relative block size-[28px]">
+          <span class="absolute top-[4px] left-[2px] h-[19px] w-[23px] bg-white"></span>
+          <img src="/assets/footer/github-bg.svg" alt="" class="absolute inset-0 size-[28px]" />
+          <img src="/assets/footer/github.svg" alt="" class="absolute top-[4.5px] left-[4.5px] h-[17.7px] w-[18.2px]" style="mask: url('/assets/footer/github-mask.svg') no-repeat 0 0 / 18.2px 18.2px" />
+        </a>
+      </li>
+    </ul>
   </div>
-  <div class="border-t border-white/70 bg-white/15 px-6 py-3 text-center font-montserrat text-[12px] leading-snug text-white/90">
-    <p class="m-0">© {year} Nikol Salamanca. <T es="Todos los derechos reservados." en="All rights reserved." /></p>
-    <p class="m-0 mt-1 font-semibold"><T es="Diseñado y desarrollado por Nikol" en="Designed & built by Nikol" /> <span aria-hidden="true">✦</span></p>
-  </div>
+  <p class="m-0 border-t border-white/60 bg-white/15 px-6 py-3 font-montserrat text-[11.5px] text-white/90">© {year} Nikol Salamanca</p>
 </footer>

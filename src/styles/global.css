@@ -149,6 +149,11 @@
     zoom: calc(var(--vwn, 390) / var(--crop-w));
     margin-left: calc(-1px * var(--crop-x));
   }
+
+  /* recorte vertical (el contenedor padre debe recortar lo que sobra) */
+  .artboard[data-crop-y] {
+    margin-top: calc(-1px * var(--crop-y));
+  }
 }
 
 /* ---------------------------------------------------------------------------

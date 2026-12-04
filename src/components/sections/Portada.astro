@@ -32,6 +32,9 @@ import T from "../T.astro";
     class="absolute top-[260.28px] left-[-204.64px] max-w-none animate-drift [animation-delay:-6s]"
   />
 
+  <!-- Celular: el fondo se funde con la sección siguiente (sin corte de color) -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-[260px] bg-[linear-gradient(to_bottom,transparent,var(--color-paper)_85%)] lg:hidden"></div>
+
   <!-- Distorsión líquida: estela de color al mover el mouse (scripts/liquid.ts) -->
   <canvas data-liquid aria-hidden="true" class="pointer-events-none absolute inset-0 size-full"></canvas>
 

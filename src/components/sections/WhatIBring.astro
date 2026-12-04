@@ -164,21 +164,21 @@ const alts: Record<string, { es: string; en: string }> = {
     <img src="/assets/bring/paper.webp" alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover opacity-35 mix-blend-multiply" />
     <div class="relative px-4 pt-8 pb-10">
       <h2 id="bring-m-title" class="m-0 text-center font-normal text-brand">
-        <span class="block font-nelphim text-[30px] leading-none"><T es="Lo que" en="What I" /></span>
-        <span class="block font-borscha text-[64px] leading-[1] font-bold"><T es="Ofrezco" en="Bring" /></span>
+        <span class="block font-nelphim text-[26px] leading-none"><T es="Lo que" en="What I" /></span>
+        <span class="block font-borscha text-[52px] leading-[1] font-bold"><T es="Ofrezco" en="Bring" /></span>
       </h2>
-      <ul class="m-0 mt-8 grid list-none grid-cols-2 gap-x-2 gap-y-6 p-0">
+      <ul class="m-0 mt-10 grid list-none grid-cols-1 gap-y-12 p-0">
         {
           ["01", "02", "03", "04", "05"].map((n, i) => (
-            <li class:list={["relative", i === 4 && "col-span-2 mx-auto w-1/2"]} data-reveal="pop" style={`--d: ${i * 90}ms`}>
+            <li class:list={["relative w-[82%] max-w-[340px]", i % 2 ? "ml-auto mr-[2%]" : "mr-auto ml-[2%]"]} data-reveal="pop" style={`--d: ${i * 60}ms`}>
               <div class="card-paper relative aspect-[385/304] w-full" style={`rotate: ${[-6, 4, -3, 5, -4][i]}deg`} role="img" aria-label={alts[n].es} data-es-aria-label={alts[n].es} data-en-aria-label={alts[n].en}>
                 <img src={`/assets/bring/card-${n}-blank.png`} alt="" class="absolute inset-0 size-full max-w-none" />
-                <span aria-hidden="true" class="card-text card-text--sm" style={`left: ${cardText[n].c[0]}%; top: ${cardText[n].c[1]}%`}>
+                <span aria-hidden="true" class="card-text card-text--md" style={`left: ${cardText[n].c[0]}%; top: ${cardText[n].c[1]}%`}>
                   <b>{cardText[n].n}</b>
                   <T><Fragment slot="es">{cardText[n].es[0]}<br />{cardText[n].es[1]}</Fragment><Fragment slot="en">{cardText[n].en[0]}<br />{cardText[n].en[1]}</Fragment></T>
                 </span>
               </div>
-              <img src={pin} alt="" class="pointer-events-none absolute -top-5 left-1/2 w-[34%] max-w-none -translate-x-1/2" />
+              <img src={pin} alt="" class="pointer-events-none absolute -top-8 left-1/2 w-[26%] max-w-none -translate-x-1/2" />
             </li>
           ))
         }
@@ -205,12 +205,12 @@ const alts: Record<string, { es: string; en: string }> = {
     pointer-events: none;
   }
 
-  .card-text--sm {
-    font-size: 12.5px;
+  .card-text--md {
+    font-size: 19px;
   }
 
-  .card-text--sm b {
-    font-size: 22px !important;
+  .card-text--md b {
+    font-size: 34px !important;
   }
 
   .card-text b {

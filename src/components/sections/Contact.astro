@@ -107,17 +107,17 @@ import { social } from "../../data/links";
   </div>
   <img src="/assets/contact/pattern.svg" alt="" class="pointer-events-none absolute top-0 left-0 h-full w-[260%] max-w-none object-cover opacity-30" />
 
-  <div class="relative mx-auto mt-14 max-w-[520px]" data-reveal="pop">
-    <img src="/assets/contact/card.svg" alt="" class="absolute inset-0 size-full max-w-none" />
-    <img src="/assets/shared/star-pin.png" alt="" class="absolute -top-10 right-2 w-[92px] max-w-none" />
-    <div class="relative px-7 pt-12 pb-9 text-center text-white">
-      <h2 id="contact-m-title" class="m-0 font-normal">
-        <span class="block font-montserrat text-[21px] leading-tight"><T es="Transformemos ideas en" en="Let's turn ideas into" /></span>
-        <span class="block font-nelphim text-[32px] leading-tight"><T es="experiencias que" en="experiences that" /></span>
-        <span class="block font-borscha text-[52px] leading-[1] font-bold"><T es="conecten." en="connect." /></span>
+  <!-- Tarjeta: arriba el mensaje, abajo (tras la línea punteada) el enlace -->
+  <div class="relative mx-auto mt-14 max-w-[460px]" data-reveal="pop">
+    <img src="/assets/shared/star-pin.png" alt="" class="absolute -top-9 -left-3 z-10 w-[78px] max-w-none rotate-[-12deg]" />
+    <div class="overflow-hidden rounded-[28px] bg-[#a07dd6] text-center text-white shadow-[0_22px_40px_-22px_rgba(60,20,110,0.6)]">
+      <h2 id="contact-m-title" class="m-0 px-6 pt-11 pb-8 font-normal">
+        <span class="block font-montserrat text-[18px] leading-tight"><T es="Transformemos ideas en" en="Let's turn ideas into" /></span>
+        <span class="block font-nelphim text-[30px] leading-tight"><T es="experiencias que" en="experiences that" /></span>
+        <span class="block font-borscha text-[48px] leading-[1] font-bold"><T es="conecten." en="connect." /></span>
       </h2>
-      <a href={`mailto:${social.email}`} class="mt-8 inline-block rounded-full bg-white px-6 py-[14px] font-montserrat text-[16px] font-bold text-[#8a5ecd] no-underline transition-transform duration-150 active:scale-[0.97]">
-        <T es="¿Qué podemos construir juntos?" en="What can we build together?" />
+      <a href={`mailto:${social.email}`} class="block border-t-2 border-dashed border-white/70 px-6 py-5 font-montserrat text-[16px] font-bold text-white no-underline transition-colors duration-200 active:bg-white/10">
+        <T es="¿Qué podemos construir juntos?" en="What can we build together?" /> <span aria-hidden="true">→</span>
       </a>
     </div>
   </div>

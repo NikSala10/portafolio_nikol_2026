@@ -27,12 +27,19 @@ const FOLDER_SCALE = 0.72;
 const FOLDER_ORIGIN = [710, 560];
 ---
 
+<!-- Celular: título en tamaño legible; el lienzo se recorta a la carpeta -->
+<div class="bg-paper px-5 pt-14 pb-2 lg:hidden" aria-hidden="true">
+  <p class="m-0 font-nelphim text-[26px] leading-none text-brand"><T es="Una colección de ideas" en="A collection of ideas" /></p>
+  <p class="m-0 mt-1 font-borscha text-[40px] leading-[1] font-bold text-brand"><T es="convertidas en proyectos" en="turned into projects" /></p>
+</div>
+<div class="max-lg:overflow-hidden">
 <section
   id="proyectos"
   class="artboard h-[1003px] overflow-hidden bg-paper"
   data-node-id="513:1459"
   data-crop
-  style={`--folder-scale: ${FOLDER_SCALE}; --crop-x: 140; --crop-w: 1180`}
+  data-crop-y
+  style={`--folder-scale: ${FOLDER_SCALE}; --crop-x: 290; --crop-w: 840; --crop-y: 250`}
 >
   <h2 class="m-0 font-normal text-brand">
     <span data-reveal class="absolute top-[84px] left-[168px] w-[575px] font-nelphim whitespace-nowrap text-[42.897px] leading-normal"><T es="Una colección de ideas" en="A collection of ideas" /></span>
@@ -100,6 +107,7 @@ const FOLDER_ORIGIN = [710, 560];
 
   <img src="/assets/shared/star-teal.png" alt="" class="absolute top-[648px] left-[66px] h-[263px] w-[243px] max-w-none animate-float-slow object-cover" />
 </section>
+</div>
 
 <script>
   import "../../scripts/folder.ts";
