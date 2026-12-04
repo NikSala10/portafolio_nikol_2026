@@ -1,0 +1,102 @@
+---
+import SplitText from "../SplitText.astro";
+
+// Software (antes al final de About; mismo diseño, ahora en su propia sección).
+// Las herramientas de código usan el mismo formato de ícono que las apps.
+
+const software = [
+  { src: "/assets/about/sw-ai.svg", name: "Adobe Illustrator" },
+  { src: "/assets/about/sw-ae.svg", name: "Adobe After Effects" },
+  { src: "/assets/about/sw-figma.svg", name: "Figma" },
+  { src: "/assets/about/sw-capcut.svg", name: "CapCut" },
+  { src: "/assets/about/sw-pr.svg", name: "Adobe Premiere Pro" },
+  { src: "/assets/about/sw-ps.svg", name: "Adobe Photoshop" },
+  { src: "/assets/about/sw-canva.svg", name: "Canva" },
+];
+
+const code = [
+  { label: "HTML", name: "HTML" },
+  { label: "CSS", name: "CSS" },
+  { label: "JS", name: "JavaScript" },
+  { label: "TS", name: "TypeScript" },
+  { label: "⚛", name: "React" },
+  { label: "IA", name: "Inteligencia artificial / AI" },
+];
+
+const icon =
+  "block size-full max-w-none transition-[translate,scale,rotate,filter] duration-300 ease-spring hover:-translate-y-2 hover:scale-120 hover:-rotate-8 hover:drop-shadow-[0_8px_10px_rgba(0,116,229,0.35)]";
+---
+
+<div id="software">
+<section class="artboard h-[300px] overflow-hidden bg-paper max-lg:hidden">
+  <img src="/assets/about/blob-orange.svg" alt="" width="232" height="232" data-parallax="0.15" class="absolute top-[70px] left-[200px] max-w-none animate-float-slow" />
+  <img src="/assets/about/blob-orange.svg" alt="" width="232" height="232" data-parallax="-0.12" class="absolute top-[70px] left-[1040px] max-w-none animate-float-slow [animation-delay:-4s]" />
+
+  <h2 class="absolute top-[92px] left-[720px] m-0 -translate-x-1/2 font-montserrat text-[42.897px] leading-normal font-semibold whitespace-nowrap text-brand">
+    <SplitText text="Software" step={45} />
+  </h2>
+
+  <div data-reveal class="absolute top-[156px] left-[200px] h-[93px] w-[1040px] rounded-[20px] bg-white/20"></div>
+  <ul class="absolute top-[178px] left-[720px] m-0 flex -translate-x-1/2 list-none items-center gap-[15.6px] p-0">
+    {
+      software.map(({ src, name }, i) => (
+        <li data-reveal="pop" style={`--d: ${200 + i * 70}ms`} class="h-[49.289px] w-[49.207px] shrink-0">
+          <img src={src} alt={name} title={name} class={icon} />
+        </li>
+      ))
+    }
+    <li aria-hidden="true" class="mx-[6px] h-[34px] w-[2px] shrink-0 rounded-full bg-brand/20"></li>
+    {
+      code.map(({ label, name }, i) => (
+        <li data-reveal="pop" style={`--d: ${700 + i * 70}ms`} class="h-[49.289px] w-[49.207px] shrink-0">
+          <span
+            role="img"
+            aria-label={name}
+            title={name}
+            class:list={[
+              icon,
+              "grid place-items-center rounded-[11px] bg-[#2b88e2] font-montserrat font-bold text-[#fff6ed]",
+              label.length > 3 ? "text-[12.5px] tracking-[-0.02em]" : label === "⚛" ? "text-[26px]" : "text-[16px]",
+            ]}
+          >
+            {label}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<!-- Celular -->
+<section class="relative overflow-hidden bg-paper px-5 pt-16 pb-14 lg:hidden" aria-labelledby="sw-m-title">
+  <img src="/assets/about/blob-orange.svg" alt="" class="pointer-events-none absolute top-6 -left-16 w-[180px] max-w-none animate-float-slow" />
+  <img src="/assets/about/blob-orange.svg" alt="" class="pointer-events-none absolute bottom-0 -right-16 w-[180px] max-w-none animate-float-slow [animation-delay:-4s]" />
+  <h2 id="sw-m-title" class="relative m-0 text-center font-montserrat text-[34px] font-semibold text-brand">Software</h2>
+  <ul class="relative m-0 mx-auto mt-5 flex max-w-[340px] list-none flex-wrap justify-center gap-[12px] rounded-[20px] bg-white/30 p-4">
+    {
+      software.map(({ src, name }) => (
+        <li class="size-[44px]">
+          <img src={src} alt={name} title={name} class="block size-full max-w-none" />
+        </li>
+      ))
+    }
+    <li aria-hidden="true" class="basis-full"></li>
+    {
+      code.map(({ label, name }) => (
+        <li class="size-[44px]">
+          <span
+            role="img"
+            aria-label={name}
+            class:list={[
+              "grid size-full place-items-center rounded-[10px] bg-[#2b88e2] font-montserrat font-bold text-[#fff6ed]",
+              label.length > 3 ? "text-[11px]" : label === "⚛" ? "text-[22px]" : "text-[14px]",
+            ]}
+          >
+            {label}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+</div>

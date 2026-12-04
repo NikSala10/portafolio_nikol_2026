@@ -1,0 +1,648 @@
+---
+import T from "../T.astro";
+import SplitText from "../SplitText.astro";
+
+/*
+ * "Lo que me mueve": cuatro notas que se apilan al hacer scroll (cada una se
+ * queda fija y la siguiente se posa encima; la de abajo se encoge un poco).
+ * A la izquierda, el título fijo con un índice que marca la nota activa.
+ * Mismo lenguaje del sitio: papeles adhesivos, papel cuadriculado, stickers.
+ */
+
+const cards = [
+  {
+    id: "ia",
+    kind: "sky",
+    es: {
+      t: "Diseño con la IA de mi lado",
+      p: "Exploro la inteligencia artificial como parte de mi proceso: creo componentes en Figma y sistemas de design tokens con ayuda de IA, para que el diseño y el código hablen el mismo idioma.",
+    },
+    en: {
+      t: "Designing with AI on my side",
+      p: "I explore artificial intelligence as part of my process: I build Figma components and design token systems with the help of AI, so design and code speak the same language.",
+    },
+    toc: { es: "Diseño + IA", en: "Design + AI" },
+  },
+  {
+    id: "code",
+    kind: "grid",
+    es: {
+      t: "Diseño y también programo",
+      p: "HTML, CSS, JavaScript, React… Me gusta ver mis diseños funcionando de verdad, no solo en un mockup.",
+    },
+    en: {
+      t: "I design, and I code too",
+      p: "HTML, CSS, JavaScript, React… I like seeing my designs actually working, not just in a mockup.",
+    },
+    toc: { es: "Diseño + código", en: "Design + code" },
+  },
+  {
+    id: "detail",
+    kind: "teal",
+    es: {
+      t: "Cuido los detalles",
+      p: "Me fijo en la alineación, el color y la jerarquía para que todo se vea claro y ordenado.",
+    },
+    en: {
+      t: "I take care of the details",
+      p: "I pay attention to alignment, color and hierarchy so everything feels clear and organized.",
+    },
+    toc: { es: "Detalles", en: "Details" },
+  },
+  {
+    id: "motion",
+    kind: "purple",
+    es: {
+      t: "Pienso en movimiento",
+      p: "Animar una idea es mi forma favorita de explicarla: si se mueve, se entiende mejor.",
+    },
+    en: {
+      t: "I think in motion",
+      p: "Animating an idea is my favorite way to explain it: if it moves, it's easier to get.",
+    },
+    toc: { es: "Movimiento", en: "Motion" },
+  },
+];
+
+const qualities = [
+  { es: "Curiosa", en: "Curious" },
+  { es: "Exploradora de la IA", en: "AI explorer" },
+  { es: "Adaptable", en: "Adaptable" },
+  { es: "Trabajo en equipo", en: "Team player" },
+  { es: "Aprendo rápido", en: "Fast learner" },
+  { es: "Resiliente", en: "Resilient" },
+];
+---
+
+<section id="esencia" class="essence" aria-labelledby="essence-title" data-stack>
+  <img src="/assets/about/blob-purple.svg" alt="" class="essence__blob essence__blob--a animate-drift" data-parallax="0.12" />
+  <img src="/assets/about/blob-green.svg" alt="" class="essence__blob essence__blob--b animate-drift [animation-delay:-6s]" data-parallax="-0.1" />
+
+  <div class="essence__inner">
+    <!-- Columna fija -->
+    <aside class="essence__side">
+      <div class="essence__side-in">
+        <h2 id="essence-title" class="essence__title">
+          <span data-reveal class="essence__kicker"><T es="Lo que" en="What" /></span>
+          <span class="essence__big"><SplitText text="me mueve" en="drives me" delay={150} step={55} /></span>
+        </h2>
+
+        <ol class="toc" aria-hidden="true">
+          {
+            cards.map((c, i) => (
+              <li data-toc={i}>
+                <span class="toc__n">{String(i + 1).padStart(2, "0")}</span>
+                <T es={c.toc.es} en={c.toc.en} />
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="essence__garden" aria-hidden="true">
+          <img src="/assets/nature/cloud-2.svg" alt="" class="essence__cloud" />
+          <img src="/assets/nature/plant-pot.svg" alt="" class="essence__plant" />
+        </div>
+      </div>
+    </aside>
+
+    <!-- Notas apiladas -->
+    <ol class="stack">
+      {
+        cards.map((c, i) => (
+          <li class="stack__item" style={`--i:${i}`} data-stack-item>
+            <article class={`note note--${c.kind}`} data-stack-card>
+              {c.kind === "sky" && <img src="/assets/bring/card-01-blank.png" alt="" class="note__paper note__paper--wide" />}
+              {c.kind === "teal" && <img src="/assets/bring/card-02-blank.png" alt="" class="note__paper" />}
+              <span class="note__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <div class="note__body">
+                <h3 class="note__title">
+                  <T es={c.es.t} en={c.en.t} />
+                </h3>
+                <p class="note__text">
+                  <T es={c.es.p} en={c.en.p} />
+                </p>
+              </div>
+
+              {c.id === "ia" && (
+                <>
+                  <img src="/assets/shared/star-blue.png" alt="" class="note__deco note__deco--star animate-spin-slow" />
+                  <img src="/assets/nature/cloud-1.svg" alt="" class="note__deco note__deco--cloud animate-float-slow" />
+                </>
+              )}
+              {c.id === "code" && (
+                <>
+                  <span class="note__tape" aria-hidden="true" />
+                  <span class="note__code" aria-hidden="true">&lt;/&gt;</span>
+                  <img src="/assets/nature/sprig.svg" alt="" class="note__deco note__deco--sprig" />
+                </>
+              )}
+              {c.id === "detail" && <img src="/assets/nature/leaf.svg" alt="" class="note__deco note__deco--leaf animate-float" />}
+              {c.id === "motion" && (
+                <>
+                  <img src="/assets/bring/cursor.svg" alt="" class="note__deco note__deco--cursor animate-float" />
+                  <img src="/assets/nature/cloud-2.svg" alt="" class="note__deco note__deco--cloud2 animate-float-slow" />
+                </>
+              )}
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <!-- Cinta de cualidades -->
+  <div class="band" role="list" aria-label="Cualidades" data-es-aria-label="Cualidades" data-en-aria-label="Qualities">
+    <img src="/assets/contact/pattern-band.svg" alt="" class="band__pattern" />
+    {
+      [0, 1].map((copy) => (
+        <div class="band__track" aria-hidden={copy === 1 ? "true" : undefined}>
+          {qualities.map((q) => (
+            <span role={copy === 0 ? "listitem" : undefined}>
+              <T es={q.es} en={q.en} />
+              <i aria-hidden="true">✦</i>
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .essence {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --stick: 120px;
+    position: relative;
+    overflow-x: clip;
+    background: var(--color-paper);
+    padding-top: clamp(70px, 8vw, 120px);
+  }
+
+  .essence__blob {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .essence__blob--a {
+    width: 560px;
+    top: -200px;
+    right: -240px;
+  }
+
+  .essence__blob--b {
+    width: 620px;
+    top: 45%;
+    left: -320px;
+  }
+
+  .essence__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(32px, 6vw, 110px);
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ---- Columna fija ---- */
+  .essence__side-in {
+    position: sticky;
+    top: var(--stick);
+  }
+
+  .essence__title {
+    margin: 0;
+    font-weight: 400;
+    line-height: 0.92;
+    color: var(--color-brand);
+  }
+
+  .essence__kicker {
+    display: block;
+    font-family: var(--font-nelphim);
+    font-size: clamp(32px, 3.2vw, 46px);
+  }
+
+  .essence__big {
+    display: block;
+    font-family: var(--font-borscha);
+    font-weight: 700;
+    font-size: clamp(60px, 7.4vw, 112px);
+    letter-spacing: -0.02em;
+  }
+
+  .toc {
+    display: grid;
+    margin: clamp(28px, 3vw, 44px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc li {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid rgb(0 116 229 / 0.15);
+    font: 500 clamp(16px, 1.3vw, 19px) / 1.2 var(--font-montserrat);
+    color: rgb(0 116 229 / 0.45);
+    transition:
+      color 0.3s ease,
+      translate 0.4s var(--ease-out);
+  }
+
+  .toc li:last-child {
+    border-bottom: 1px solid rgb(0 116 229 / 0.15);
+  }
+
+  .toc__n {
+    font: 700 12px/1 var(--font-montserrat);
+    letter-spacing: 0.08em;
+  }
+
+  .toc li.is-active {
+    color: var(--color-brand);
+    font-weight: 700;
+    translate: 10px 0;
+  }
+
+  .essence__garden {
+    position: relative;
+    height: clamp(170px, 18vw, 240px);
+    margin-top: 18px;
+  }
+
+  .essence__plant {
+    position: absolute;
+    left: 6%;
+    bottom: 0;
+    width: clamp(110px, 11vw, 150px);
+    max-width: none;
+    transform-origin: 50% 100%;
+    animation: sway 6s ease-in-out infinite;
+    filter: drop-shadow(0 12px 14px rgb(0 40 90 / 0.18));
+  }
+
+  .essence__cloud {
+    position: absolute;
+    left: 46%;
+    top: 10%;
+    width: clamp(120px, 12vw, 170px);
+    max-width: none;
+    filter: drop-shadow(0 10px 14px rgb(0 40 90 / 0.15));
+    animation: var(--animate-float-slow);
+  }
+
+  @keyframes sway {
+    0%,
+    100% {
+      rotate: -3deg;
+    }
+    50% {
+      rotate: 3deg;
+    }
+  }
+
+  /* ---- Notas apiladas ---- */
+  .stack {
+    margin: 0;
+    padding: 0 0 6vh;
+    list-style: none;
+  }
+
+  .stack__item {
+    position: sticky;
+    top: calc(var(--stick) + var(--i) * 22px);
+    margin-bottom: 26vh;
+  }
+
+  .stack__item:last-child {
+    margin-bottom: 0;
+  }
+
+  .note {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: clamp(320px, 30vw, 400px);
+    padding: clamp(28px, 3vw, 44px);
+    transform-origin: 50% 0;
+    will-change: transform;
+  }
+
+  .note__paper {
+    position: absolute;
+    left: -23.1%;
+    top: -33.6%;
+    width: 146.2%;
+    height: 167.2%;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .note__paper--wide {
+    left: -16.3%;
+    top: -23.5%;
+    width: 132.6%;
+    height: 147%;
+  }
+
+  .note__n {
+    position: absolute;
+    top: clamp(18px, 2vw, 28px);
+    left: clamp(28px, 3vw, 44px);
+    font: 700 clamp(64px, 6vw, 96px) / 1 var(--font-borscha);
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(255 255 255 / 0.85);
+  }
+
+  .note__body {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    max-width: 30em;
+  }
+
+  .note__title {
+    margin: 0;
+    font: 700 clamp(30px, 3.2vw, 48px) / 1 var(--font-borscha);
+    letter-spacing: -0.01em;
+    max-width: 13ch;
+  }
+
+  .note__text {
+    margin: 0;
+    font: 400 clamp(15px, 1.2vw, 17.5px) / 1.55 var(--font-montserrat);
+    max-width: 40ch;
+  }
+
+  .note--sky,
+  .note--teal,
+  .note--purple {
+    color: #fff;
+  }
+
+  .note--sky {
+    rotate: -1.2deg;
+    padding-right: max(14%, 56px);
+  }
+
+  .note--teal {
+    padding-right: max(12%, 48px);
+  }
+
+  .note--grid {
+    rotate: 1deg;
+    color: #1d1d1f;
+    background:
+      linear-gradient(rgb(0 116 229 / 0.11) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, rgb(0 116 229 / 0.11) 1px, transparent 1px) 0 0 / 24px 24px,
+      #fff;
+    border-radius: 4px;
+    box-shadow: 0 24px 40px -24px rgb(0 40 90 / 0.45);
+  }
+
+  .note--grid .note__n {
+    -webkit-text-stroke-color: rgb(0 116 229 / 0.6);
+  }
+
+  .note--grid .note__title {
+    color: var(--color-brand);
+  }
+
+  .note--teal {
+    rotate: -0.8deg;
+  }
+
+  .note--purple {
+    rotate: 1.4deg;
+    background: #a07dd6;
+    border-radius: 26px;
+    box-shadow: 0 24px 40px -24px rgb(60 20 110 / 0.55);
+  }
+
+  .note__tape {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 120px;
+    height: 30px;
+    translate: -50% 0;
+    rotate: -4deg;
+    background: rgb(134 182 240 / 0.75);
+  }
+
+  .note__code {
+    position: absolute;
+    top: clamp(26px, 2.6vw, 38px);
+    right: clamp(28px, 3vw, 44px);
+    font: 700 clamp(30px, 3vw, 44px) / 1 var(--font-montserrat);
+    color: #2bb5a8;
+  }
+
+  .note__deco {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+    filter: drop-shadow(0 10px 14px rgb(0 40 90 / 0.18));
+  }
+
+  .note__deco--star {
+    top: -36px;
+    right: 8%;
+    width: clamp(70px, 7vw, 100px);
+  }
+
+  .note__deco--cloud {
+    top: 30%;
+    right: -6%;
+    width: clamp(120px, 12vw, 170px);
+  }
+
+  .note__deco--sprig {
+    right: 6%;
+    bottom: -20px;
+    width: clamp(46px, 4.4vw, 64px);
+    rotate: 12deg;
+  }
+
+  .note__deco--leaf {
+    top: -30px;
+    right: 6%;
+    width: clamp(70px, 7vw, 100px);
+    rotate: 18deg;
+  }
+
+  .note__deco--cursor {
+    right: 10%;
+    top: 22%;
+    width: 58px;
+  }
+
+  .note__deco--cloud2 {
+    right: -5%;
+    top: -34px;
+    width: clamp(110px, 11vw, 150px);
+  }
+
+  /* ---- Cinta ---- */
+  .band {
+    position: relative;
+    display: flex;
+    margin-top: clamp(80px, 9vw, 130px);
+    padding: 20px 0;
+    overflow: hidden;
+    background: var(--color-sky);
+    rotate: -1.2deg;
+    width: 104%;
+    margin-left: -2%;
+  }
+
+  .band__pattern {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .band__track {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    animation: band 36s linear infinite;
+  }
+
+  .band__track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 26px;
+    padding-right: 26px;
+    font: 700 clamp(20px, 2vw, 30px) / 1 var(--font-borscha);
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  .band__track i {
+    font-style: normal;
+    font-size: 0.8em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .band:hover .band__track {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes band {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 899px) {
+    .essence {
+      --stick: 92px;
+    }
+
+    .essence__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .essence__side-in {
+      position: static;
+    }
+
+    .toc {
+      display: none;
+    }
+
+    .essence__garden {
+      position: absolute;
+      top: -10px;
+      right: 0;
+      width: 45%;
+      height: 150px;
+      margin: 0;
+    }
+
+    .essence__plant {
+      left: auto;
+      right: 0;
+      width: 96px;
+    }
+
+    .essence__cloud {
+      left: 0;
+      top: 0;
+      width: 110px;
+    }
+
+    .stack__item {
+      top: calc(var(--stick) + var(--i) * 14px);
+      margin-bottom: 18vh;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .band__track,
+    .essence__plant {
+      animation: none;
+    }
+
+    .stack__item {
+      position: relative;
+      top: auto;
+      margin-bottom: 32px;
+    }
+  }
+</style>
+
+<script>
+  // Notas apiladas: la de abajo se encoge un poco cuando la siguiente se posa
+  // encima, y el índice marca la nota activa.
+  const root = document.querySelector<HTMLElement>("[data-stack]");
+  if (root) {
+    const items = [...root.querySelectorAll<HTMLElement>("[data-stack-item]")];
+    const notes = items.map((li) => li.querySelector<HTMLElement>("[data-stack-card]")!);
+    const toc = [...root.querySelectorAll<HTMLElement>("[data-toc]")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      let activeIdx = 0;
+      items.forEach((li, i) => {
+        const r = li.getBoundingClientRect();
+        if (r.top < innerHeight * 0.6) activeIdx = i;
+        const next = items[i + 1];
+        let t = 0;
+        if (next && !reduce.matches) {
+          const nr = next.getBoundingClientRect();
+          const stuckAt = parseFloat(getComputedStyle(next).top);
+          t = Math.min(1, Math.max(0, 1 - (nr.top - stuckAt) / Math.max(1, r.height)));
+        }
+        notes[i].style.transform = t ? `scale(${(1 - t * 0.06).toFixed(4)})` : "";
+        notes[i].style.filter = t ? `brightness(${(1 - t * 0.1).toFixed(3)})` : "";
+      });
+      toc.forEach((li, i) => li.classList.toggle("is-active", i === activeIdx));
+    };
+
+    const request = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener("scroll", request, { passive: true });
+    addEventListener("resize", request);
+    update();
+  }
+</script>

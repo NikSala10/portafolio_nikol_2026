@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 120">
+  <defs>
+    <linearGradient id="c2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e4effc"/>
+    </linearGradient>
+    <path id="c2p" d="M38 102c-26 0-30-34-4-40 0-26 30-38 50-22 8-28 58-30 66 2 26-6 48 16 38 38 22 4 20 22-2 22z"/>
+  </defs>
+  <use href="#c2p" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
+  <use href="#c2p" fill="url(#c2)"/>
+</svg>

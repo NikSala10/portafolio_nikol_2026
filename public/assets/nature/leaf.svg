@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">
+  <defs>
+    <path id="lf" d="M100 230C40 196 4 140 14 84 24 26 80 4 100 44c20-40 76-18 86 40 10 56-26 112-86 146z"/>
+  </defs>
+  <use href="#lf" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"/>
+  <use href="#lf" fill="#2bb5a8"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round">
+    <path d="M100 52v170"/>
+    <path d="M100 100 52 70M100 140 40 116M100 180 60 170M100 100l48-30M100 140l60-24M100 180l40-10"/>
+  </g>
+</svg>
