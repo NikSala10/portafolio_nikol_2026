@@ -1,0 +1,20 @@
+---
+/**
+ * Texto bilingüe. Renderiza las dos versiones y el CSS muestra la del idioma
+ * activo (<html lang>, ver scripts/i18n.ts).
+ *
+ *   <T es="Hola" en="Hello" />
+ *   <T><Fragment slot="es">Con <b>HTML</b></Fragment><Fragment slot="en">With <b>HTML</b></Fragment></T>
+ */
+interface Props {
+  es?: string;
+  en?: string;
+}
+
+const { es, en } = Astro.props;
+const esHtml = es ?? (await Astro.slots.render("es"));
+const enHtml = en ?? (await Astro.slots.render("en"));
+---
+
+{es !== undefined ? <span data-lang="es">{es}</span> : <span data-lang="es" set:html={esHtml} />}
+{en !== undefined ? <span data-lang="en">{en}</span> : <span data-lang="en" set:html={enHtml} />}

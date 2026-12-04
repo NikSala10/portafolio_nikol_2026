@@ -5,6 +5,8 @@
  */
 interface Props {
   text: string;
+  /** Versión en inglés (si no se da, se usa `text` en ambos idiomas) */
+  en?: string;
   /** Retraso inicial en ms */
   delay?: number;
   /** Separación entre letras en ms */
@@ -14,10 +16,15 @@ interface Props {
   class?: string;
 }
 
-const { text, delay = 0, step = 40, hover = true, class: className } = Astro.props;
+const { text, en, delay = 0, step = 40, hover = true, class: className } = Astro.props;
 
-let i = 0;
-const words = text.split(" ").map((word) => [...word].map((char) => ({ char, i: i++ })));
+const split = (t: string) => {
+  let i = 0;
+  return t.split(" ").map((word) => [...word].map((char) => ({ char, i: i++ })));
+};
+// Con traducción, las dos versiones viven dentro del mismo .split para que
+// ambas entren a la vez (el observador ve el contenedor, no la versión oculta).
+const versions = en && en !== text ? [{ lang: "es", t: text }, { lang: "en", t: en }] : [{ lang: undefined, t: text }];
 ---
 
 <span
@@ -25,21 +32,25 @@ const words = text.split(" ").map((word) => [...word].map((char) => ({ char, i: 
   data-split
   style={`--d: ${delay}ms; --step: ${step}ms`}
 >
-  <span class="sr-only">{text}</span>
-  <span aria-hidden="true">
-    {
-      words.map((chars, w) => (
-        <>
-          {w > 0 && " "}
-          <span class="word">
-            {chars.map(({ char, i }) => (
-              <span class="char" style={`--i: ${i}`}>
-                {char}
+  {
+    versions.map(({ lang, t }) => (
+      <span data-lang={lang}>
+        <span class="sr-only">{t}</span>
+        <span aria-hidden="true">
+          {split(t).map((chars, w) => (
+            <>
+              {w > 0 && " "}
+              <span class="word">
+                {chars.map(({ char, i }) => (
+                  <span class="char" style={`--i: ${i}`}>
+                    {char}
+                  </span>
+                ))}
               </span>
-            ))}
-          </span>
-        </>
-      ))
-    }
-  </span>
+            </>
+          ))}
+        </span>
+      </span>
+    ))
+  }
 </span>
