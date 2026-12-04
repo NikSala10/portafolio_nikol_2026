@@ -1,11 +1,12 @@
 ---
 import SplitText from "../SplitText.astro";
+import T from "../T.astro";
 
 // Figma: "Portada" (420:41) — 1440 × 564
 // El lanyard que cruza esta sección vive en About.astro (se pinta encima).
 ---
 
-<section id="inicio" class="artboard h-[564px] overflow-hidden bg-paper" data-node-id="420:41">
+<section id="inicio" class="artboard h-[564px] overflow-hidden bg-paper max-lg:mt-[150px]" data-node-id="420:41" data-crop style="--crop-x: 280; --crop-w: 880">
   <!-- Vector 104 (fuera del frame en el diseño, queda recortado) -->
   <img
     src="/assets/portada/vector-104.svg"
@@ -31,14 +32,19 @@ import SplitText from "../SplitText.astro";
     class="absolute top-[260.28px] left-[-204.64px] max-w-none animate-drift [animation-delay:-6s]"
   />
 
+  <!-- Distorsión líquida: estela de color al mover el mouse (scripts/liquid.ts) -->
+  <canvas data-liquid aria-hidden="true" class="pointer-events-none absolute inset-0 size-full"></canvas>
+
   <!-- Logotipo "portafolio" -->
   <h1 class="m-0 font-normal">
-    <span class="sr-only">portafolio</span>
+    <span class="sr-only"><T es="portafolio" en="portfolio" /></span>
     <span
       aria-hidden="true"
       class="absolute top-[221.93px] left-[315px] font-borscha text-[154.374px] leading-normal font-bold whitespace-nowrap text-black"
     >
-      <SplitText text="porta" delay={150} step={60} />
+      <!-- EN: "port" se alinea a la derecha de "porta" para quedar pegado a la f -->
+      <span data-lang="es" data-lang-keep><SplitText text="porta" delay={150} step={60} /></span>
+      <span data-lang="en" class="absolute top-0 right-[0.1em]"><SplitText text="port" delay={150} step={60} /></span>
     </span>
     <span
       aria-hidden="true"
@@ -75,3 +81,7 @@ import SplitText from "../SplitText.astro";
     />
   </div>
 </section>
+
+<script>
+  import "../../scripts/liquid.ts";
+</script>
