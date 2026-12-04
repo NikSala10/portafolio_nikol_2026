@@ -1,0 +1,329 @@
+---
+/*
+ * Pantalla de carga: el logotipo "N · nikol / salamanca" se dibuja trazo a
+ * trazo, se rellena con los colores del portafolio, se sostiene y se va.
+ *   dibujo 0–1470ms → relleno 1500–1900ms → pausa 1900–2400ms → salida 2400–2800ms
+ * Si la página aún no terminó de cargar a los 2400ms, el logo se desvanece y
+ * el ciclo se repite (2800ms) hasta que esté lista.
+ *
+ * Los contornos salen de las fuentes del sitio (src/data/loader-glyphs.json):
+ * Oleo Script Swash Caps (N) y Nelphim (nikol / salamanca), todo en azul de marca.
+ */
+import glyphs from "../data/loader-glyphs.json";
+
+const { symbol } = glyphs;
+const uid = `ldr-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div class="loader" data-loader id={uid} aria-live="polite">
+  <svg
+    class="loader__logo"
+    viewBox="-1 0 126.5 31"
+    role="img"
+    aria-label="Nikol Salamanca — cargando portafolio"
+    data-es-aria-label="Nikol Salamanca — cargando portafolio"
+    data-en-aria-label="Nikol Salamanca — loading portfolio"
+  >
+    <g data-logo>
+      <!-- Contornos que se dibujan -->
+      <g data-outline fill="none" stroke="#0074e5" stroke-linecap="round" stroke-linejoin="round">
+        <g transform={`translate(${symbol.tx} ${symbol.ty}) scale(${symbol.k})`}>
+          {
+            symbol.contours.map((c) => (
+              <path d={c.d} data-draw data-delay={c.delay} stroke-width={0.1 / symbol.k} />
+            ))
+          }
+        </g>
+        {glyphs.glyphs.map((g) => <path d={g.d} data-draw data-delay={g.delay} stroke-width="0.1" />)}
+      </g>
+      <!-- Logo relleno -->
+      <g data-fill opacity="0">
+        <path
+          d={symbol.contours.map((c) => c.d).join(" ")}
+          fill="#0074e5"
+          transform={`translate(${symbol.tx} ${symbol.ty}) scale(${symbol.k})`}
+        />
+        <g fill="#0074e5">{glyphs.glyphs.filter((g) => g.line === 1).map((g) => <path d={g.d} />)}</g>
+        <g fill="#0074e5">{glyphs.glyphs.filter((g) => g.line === 2).map((g) => <path d={g.d} />)}</g>
+      </g>
+    </g>
+  </svg>
+
+  <div class="loader__controls">
+    <button type="button" data-toggle aria-label="Pausar animación">Pausa</button>
+    <button type="button" data-replay aria-label="Repetir animación" data-es-aria-label="Repetir animación" data-en-aria-label="Replay animation"><span data-lang="es">Repetir</span><span data-lang="en">Replay</span></button>
+    <button type="button" data-skip><span data-lang="es">Saltar intro</span><span data-lang="en">Skip intro</span></button>
+  </div>
+</div>
+
+<style>
+  .loader {
+    display: none;
+  }
+
+  :global(.js) .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background: var(--color-paper);
+    transition: opacity 0.4s ease;
+  }
+
+  .loader.is-gone {
+    display: none;
+  }
+
+  .loader__logo {
+    display: block;
+    width: min(clamp(220px, 40vw, 440px), 72vw);
+    height: auto;
+    overflow: visible;
+  }
+
+  @media (max-width: 500px) {
+    .loader__logo {
+      width: 72vw;
+    }
+  }
+
+  .loader__controls {
+    position: absolute;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    display: flex;
+    gap: 8px;
+  }
+
+  .loader__controls button {
+    font: 600 12px/1 var(--font-montserrat);
+    letter-spacing: 0.02em;
+    color: #000;
+    background: transparent;
+    border: 1px solid rgb(0 0 0 / 0.18);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    opacity: 0.65;
+    transition:
+      opacity 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .loader__controls button:hover {
+    opacity: 1;
+  }
+
+  .loader__controls button:focus-visible {
+    opacity: 1;
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  .loader__controls button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+</style>
+
+<script>
+  const CYCLE = 2800;
+  const DRAW = 1300;
+  const FILL_AT = 1500;
+  const FILL_DUR = 400;
+  const FADE_AT = 2400;
+  const FADE_DUR = 400;
+  const REDUCED_HOLD = 600;
+
+  const ease = (v: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, v)));
+
+  function mountLoader(root: HTMLElement) {
+    const html = document.documentElement;
+    const logo = root.querySelector<SVGGElement>("[data-logo]")!;
+    const outline = root.querySelector<SVGGElement>("[data-outline]")!;
+    const fill = root.querySelector<SVGGElement>("[data-fill]")!;
+    const toggle = root.querySelector<HTMLButtonElement>("[data-toggle]")!;
+    const replay = root.querySelector<HTMLButtonElement>("[data-replay]")!;
+    const skip = root.querySelector<HTMLButtonElement>("[data-skip]")!;
+    const mq = matchMedia("(prefers-reduced-motion: reduce)");
+
+    const strokes = [...root.querySelectorAll<SVGPathElement>("[data-draw]")].map((el) => {
+      const len = el.getTotalLength();
+      el.style.strokeDasharray = `${len}`;
+      el.style.strokeDashoffset = `${len}`;
+      return { el, len, delay: Number(el.dataset.delay) || 0 };
+    });
+
+    let elapsed = 0; // reloj activo (no acumula tiempo suspendido)
+    let cycleStart = 0;
+    let exiting = false; // este ciclo termina saliendo del loader
+    let userPaused = false;
+    let raf = 0;
+    let last: number | null = null;
+    // Lista = estructura y fuentes cargadas (las imágenes siguen cargando
+    // detrás; esperar a todas hacía que en celular el loader se repitiera mucho).
+    let pageReady = false;
+    let done = false;
+    let reducedTimer = 0;
+
+    const render = () => {
+      const t = elapsed - cycleStart;
+      for (const s of strokes) {
+        s.el.style.strokeDashoffset = `${s.len * (1 - ease((t - s.delay) / DRAW))}`;
+      }
+      const f = ease((t - FILL_AT) / FILL_DUR);
+      fill.setAttribute("opacity", `${f}`);
+      outline.setAttribute("opacity", `${1 - f}`);
+
+      const out = 1 - ease((t - FADE_AT) / FADE_DUR);
+      if (exiting) {
+        logo.setAttribute("opacity", "1");
+        root.style.opacity = `${out}`;
+      } else {
+        logo.setAttribute("opacity", `${out}`);
+      }
+    };
+
+    const showStatic = () => {
+      for (const s of strokes) s.el.style.strokeDashoffset = "0";
+      outline.setAttribute("opacity", "0");
+      fill.setAttribute("opacity", "1");
+      logo.setAttribute("opacity", "1");
+    };
+
+    const running = () => !done && !userPaused && !mq.matches && !document.hidden;
+
+    const frame = (now: number) => {
+      raf = 0;
+      if (!running()) return;
+      if (last !== null) elapsed += Math.min(now - last, 100);
+      last = now;
+
+      let t = elapsed - cycleStart;
+      if (t >= FADE_AT && !exiting && pageReady) exiting = true;
+      if (t >= CYCLE) {
+        if (exiting) {
+          finish();
+          return;
+        }
+        cycleStart += CYCLE;
+        t -= CYCLE;
+      }
+      if (t < FADE_AT && exiting) exiting = false;
+      render();
+      raf = requestAnimationFrame(frame);
+    };
+
+    const sync = () => {
+      if (running()) {
+        if (!raf) {
+          last = null;
+          raf = requestAnimationFrame(frame);
+        }
+      } else if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+
+    const setPaused = (p: boolean) => {
+      userPaused = p;
+      const en = html.lang === "en";
+      toggle.textContent = p ? "Play" : en ? "Pause" : "Pausa";
+      toggle.setAttribute("aria-label", p ? (en ? "Resume animation" : "Reanudar animación") : en ? "Pause animation" : "Pausar animación");
+      sync();
+    };
+
+    const applyMotionPref = () => {
+      toggle.disabled = replay.disabled = mq.matches;
+      if (mq.matches) {
+        showStatic();
+        root.style.opacity = "1";
+        if (pageReady) scheduleReducedExit();
+      }
+      sync();
+    };
+
+    const scheduleReducedExit = () => {
+      clearTimeout(reducedTimer);
+      reducedTimer = window.setTimeout(finish, REDUCED_HOLD);
+    };
+
+    function finish() {
+      if (done) return;
+      done = true;
+      cleanup();
+      root.classList.add("is-gone");
+      root.setAttribute("aria-hidden", "true");
+      html.classList.remove("is-loading");
+      window.dispatchEvent(new Event("loader:done"));
+    }
+
+    const onLoad = () => {
+      pageReady = true;
+      if (mq.matches) scheduleReducedExit();
+    };
+    const onToggle = () => setPaused(!userPaused);
+    const onReplay = () => {
+      elapsed = 0;
+      cycleStart = 0;
+      exiting = false;
+      root.style.opacity = "1";
+      render();
+      setPaused(false);
+    };
+    const onSkip = () => {
+      root.style.opacity = "0";
+      setTimeout(finish, 400);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onSkip();
+    };
+    const onLang = () => setPaused(userPaused);
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) sync();
+    };
+
+    const ready = Promise.all([
+      document.readyState === "loading" ? new Promise((r) => document.addEventListener("DOMContentLoaded", r, { once: true })) : null,
+      document.fonts?.ready,
+    ]);
+    // Por si algo se demora: como máximo dos vueltas
+    const cap = window.setTimeout(onLoad, CYCLE * 2 - 400);
+    ready.then(onLoad);
+    window.addEventListener("load", onLoad);
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("pagehide", sync);
+    window.addEventListener("pageshow", onPageShow);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("langchange", onLang);
+    mq.addEventListener("change", applyMotionPref);
+    toggle.addEventListener("click", onToggle);
+    replay.addEventListener("click", onReplay);
+    skip.addEventListener("click", onSkip);
+
+    function cleanup() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      clearTimeout(reducedTimer);
+      window.removeEventListener("load", onLoad);
+      clearTimeout(cap);
+      document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener("pagehide", sync);
+      window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("langchange", onLang);
+      mq.removeEventListener("change", applyMotionPref);
+      toggle.removeEventListener("click", onToggle);
+      replay.removeEventListener("click", onReplay);
+      skip.removeEventListener("click", onSkip);
+    }
+
+    render();
+    setPaused(false);
+    applyMotionPref();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-loader]").forEach(mountLoader);
+</script>
