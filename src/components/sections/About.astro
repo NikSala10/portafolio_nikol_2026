@@ -1,20 +1,11 @@
 ---
 import SplitText from "../SplitText.astro";
+import T from "../T.astro";
 
-// Figma: "About me" (420:100) — 1440 × 994
+// Figma: "About me" (420:100) — 1440 × 994 (recortado a 880: Software pasó a su propia sección)
 // Incluye el lanyard "Sin título-1" que en Figma está duplicado en Portada y
 // About (cada frame recorta su mitad). Aquí es un único elemento, recortado al
 // área Portada + About, para poder animarlo después.
-
-const software = [
-  { src: "/assets/about/sw-ai.svg", name: "Adobe Illustrator" },
-  { src: "/assets/about/sw-ae.svg", name: "Adobe After Effects" },
-  { src: "/assets/about/sw-figma.svg", name: "Figma" },
-  { src: "/assets/about/sw-capcut.svg", name: "CapCut" },
-  { src: "/assets/about/sw-pr.svg", name: "Adobe Premiere Pro" },
-  { src: "/assets/about/sw-ps.svg", name: "Adobe Photoshop" },
-  { src: "/assets/about/sw-canva.svg", name: "Canva" },
-];
 
 // Esquinas del recuadro "Estudiante de / Diseño de Medios Interactivos"
 const corners = [
@@ -37,7 +28,8 @@ const strapClip = `polygon(${toLayer([[0, -564], [1440, -564], ...cut])})`;
 const buckleClip = `polygon(${toLayer([...cut, [0, 994], [1440, 994]])})`;
 ---
 
-<section id="sobre-mi" class="artboard h-[994px] bg-paper" data-node-id="420:100">
+<div id="sobre-mi">
+<section class="artboard h-[880px] bg-paper max-lg:hidden" data-node-id="420:100">
   <!-- Capa 1: elementos detrás del lanyard -->
   <div class="absolute inset-0 overflow-hidden">
     <!-- 09: papel cuadriculado -->
@@ -83,6 +75,8 @@ const buckleClip = `polygon(${toLayer([...cut, [0, 994], [1440, 994]])})`;
     <img
       src="/assets/about/badge.webp"
       alt="Carnet de Nikol Salamanca, Designer"
+      data-es-alt="Carnet de Nikol Salamanca, Designer"
+      data-en-alt="Nikol Salamanca's ID badge, Designer"
       data-pendulum
       class="swing absolute top-[42px] left-[633px] h-[811px] w-[761px] max-w-none origin-[543px_-30px] object-cover"
     />
@@ -152,7 +146,7 @@ const buckleClip = `polygon(${toLayer([...cut, [0, 994], [1440, 994]])})`;
             class="m-0 h-[26.659px] w-[329.026px] shrink-0 font-nelphim text-[20px] leading-normal text-white"
             style={`transform: ${skew}`}
           >
-            Estudiante de
+            <T es="Estudiante de" en="Student of" />
           </p>
         </div>
         <div class="absolute top-[229.74px] left-[237.48px] flex h-[71.689px] w-[330.345px] items-center justify-center">
@@ -160,7 +154,7 @@ const buckleClip = `polygon(${toLayer([...cut, [0, 994], [1440, 994]])})`;
             class="m-0 h-[62.203px] w-[329.026px] shrink-0 font-borscha text-[32px] leading-[28px] font-bold text-white"
             style={`transform: ${skew}`}
           >
-            <SplitText text="Diseño de Medios Interactivos" delay={350} step={25} hover={false} />
+            <SplitText text="Diseño de Medios Interactivos" en="Interactive Media Design" delay={350} step={25} hover={false} />
           </h2>
         </div>
 
@@ -184,43 +178,62 @@ const buckleClip = `polygon(${toLayer([...cut, [0, 994], [1440, 994]])})`;
             class="m-0 h-[268.808px] w-[321.584px] shrink-0 font-montserrat text-[18px] leading-normal font-normal text-white"
             style={`transform: ${skew}`}
           >
-            Transformo ideas en <strong class="font-semibold">soluciones visuales y digitales que comunican, conectan y generan experiencias con propósito.</strong>
-            Tengo experiencia en diseño gráfico, branding, diseño editorial, motion graphics, edición de video y diseño de interfaces de
-            alta,media - baja fidelidad en Figma, junto con conocimientos en UI/UX, diseño de interacción y desarrollo frontend.
+            <T>
+              <Fragment slot="es">Transformo ideas en <strong class="font-semibold">soluciones visuales y digitales que comunican, conectan y generan experiencias con propósito.</strong>
+              Tengo experiencia en diseño gráfico, branding, diseño editorial, motion graphics, edición de video y diseño de interfaces de
+              alta,media - baja fidelidad en Figma, junto con conocimientos en UI/UX, diseño de interacción y desarrollo frontend.</Fragment>
+              <Fragment slot="en">I turn ideas into <strong class="font-semibold">visual and digital solutions that communicate, connect and create meaningful experiences.</strong>
+              I have experience in graphic design, branding, editorial design, motion graphics, video editing and high, mid and low-fidelity
+              interface design in Figma, along with knowledge of UI/UX, interaction design and frontend development.</Fragment>
+            </T>
           </p>
         </div>
       </div>
     </div>
 
-    <!-- Software -->
-    <img src="/assets/about/blob-orange.svg" alt="" width="232" height="232" class="absolute top-[779px] left-[277px] max-w-none animate-float-slow" />
-    <img src="/assets/about/blob-orange.svg" alt="" width="232" height="232" class="absolute top-[779px] left-[967px] max-w-none animate-float-slow [animation-delay:-4s]" />
-
-    <h2 class="pointer-events-auto absolute top-[786px] left-[621px] m-0 font-montserrat text-[42.897px] leading-normal font-semibold whitespace-nowrap text-brand">
-      <SplitText text="Software" step={45} />
-    </h2>
-
-    <div data-reveal class="absolute top-[838px] left-[277px] h-[93px] w-[887px] rounded-[20px] bg-white/20"></div>
-    <ul class="pointer-events-auto absolute top-[860px] left-[502px] m-0 flex w-[438px] list-none items-center gap-[15.6px] p-0">
-      {
-        software.map(({ src, name }, i) => (
-          <li data-reveal="pop" style={`--d: ${200 + i * 80}ms`} class="h-[49.289px] w-[49.207px] shrink-0">
-            <img
-              src={src}
-              alt={name}
-              title={name}
-              class="block size-full max-w-none transition-[translate,scale,rotate,filter] duration-300 ease-spring hover:-translate-y-2 hover:scale-120 hover:-rotate-8 hover:drop-shadow-[0_8px_10px_rgba(0,116,229,0.35)]"
-            />
-          </li>
-        ))
-      }
-    </ul>
   </div>
 
   <!-- Star 7 (a nivel raíz en Figma, encima de todo) -->
   <img src="/assets/shared/star-blue.png" alt="" class="absolute top-[13px] left-[878px] size-[129px] max-w-none object-cover animate-float" />
   <img src="/assets/shared/star-blue.png" alt="" class="absolute top-[680px] left-[1114px] size-[129px] max-w-none object-cover animate-float [animation-delay:-3s]" />
 </section>
+
+<!-- Celular -->
+<section class="relative overflow-hidden bg-paper px-5 pt-4 pb-16 lg:hidden" aria-label="Sobre mí" data-es-aria-label="Sobre mí" data-en-aria-label="About me">
+  <img src="/assets/about/blob-purple.svg" alt="" class="pointer-events-none absolute top-[20%] -left-[60%] w-[120%] max-w-none animate-drift" />
+  <img src="/assets/about/blob-green.svg" alt="" class="pointer-events-none absolute -top-[10%] -right-[50%] w-[110%] max-w-none animate-drift [animation-delay:-6s]" />
+
+  <div class="relative mx-auto -mt-2 w-[100%] max-w-[420px]" data-reveal="pop">
+    <img src="/assets/about/badge.webp" alt="" class="absolute top-[18%] left-[2%] w-[70%] max-w-none rotate-[8deg]" />
+    <img
+      src="/assets/about/badge-mobile.webp"
+      alt="Carnet de Nikol Salamanca, Designer"
+      data-es-alt="Carnet de Nikol Salamanca, Designer"
+      data-en-alt="Nikol Salamanca's ID badge, Designer"
+      width="960"
+      height="843"
+      class="relative block w-full origin-[66%_18%] animate-[badge-sway_5s_ease-in-out_infinite]"
+    />
+    <img src="/assets/shared/star-blue.png" alt="" class="absolute top-[8%] left-[4%] w-[18%] max-w-none animate-float" />
+  </div>
+
+  <div class="relative mx-auto mt-6 max-w-[620px]" data-reveal style="--d: 150ms">
+    <img src="/assets/about/folder.svg" alt="" class="absolute inset-0 size-full max-w-none" />
+    <div class="relative px-7 pt-12 pb-10 text-white">
+      <p class="m-0 font-nelphim text-[22px] leading-none"><T es="Estudiante de" en="Student of" /></p>
+      <h2 class="m-0 mt-2 font-borscha text-[34px] leading-[0.95] font-bold">
+        <T es="Diseño de Medios Interactivos" en="Interactive Media Design" />
+      </h2>
+      <p class="m-0 mt-5 font-montserrat text-[15.5px] leading-[1.55]">
+        <T>
+          <Fragment slot="es">Transformo ideas en <strong class="font-semibold">soluciones visuales y digitales que comunican, conectan y generan experiencias con propósito.</strong> Tengo experiencia en diseño gráfico, branding, diseño editorial, motion graphics, edición de video y diseño de interfaces en Figma, junto con conocimientos en UI/UX, diseño de interacción y desarrollo frontend.</Fragment>
+          <Fragment slot="en">I turn ideas into <strong class="font-semibold">visual and digital solutions that communicate, connect and create meaningful experiences.</strong> I have experience in graphic design, branding, editorial design, motion graphics, video editing and interface design in Figma, along with knowledge of UI/UX, interaction design and frontend development.</Fragment>
+        </T>
+      </p>
+    </div>
+  </div>
+</section>
+</div>
 
 <script>
   import "../../scripts/pendulum.ts";

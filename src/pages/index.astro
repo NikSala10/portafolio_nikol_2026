@@ -4,20 +4,24 @@ import Portada from "../components/sections/Portada.astro";
 import About from "../components/sections/About.astro";
 import WhatIBring from "../components/sections/WhatIBring.astro";
 import Projects from "../components/sections/Projects.astro";
-import ProjectsGrid from "../components/sections/ProjectsGrid.astro";
+import ProjectsCarousel from "../components/sections/ProjectsCarousel.astro";
+import Differential from "../components/sections/Differential.astro";
+import Software from "../components/sections/Software.astro";
 import Contact from "../components/sections/Contact.astro";
 import Footer from "../components/sections/Footer.astro";
 ---
 
-<Layout>
+<Layout loader>
   <!-- overflow-x-clip: recorta lo que sale del lienzo sin crear scroll horizontal -->
   <div class="overflow-x-clip">
     <main>
       <Portada />
       <About />
+      <Differential />
+      <Software />
       <WhatIBring />
       <Projects />
-      <ProjectsGrid />
+      <ProjectsCarousel />
       <Contact />
     </main>
     <Footer />

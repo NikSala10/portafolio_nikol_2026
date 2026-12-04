@@ -1,15 +1,17 @@
 ---
 import SplitText from "../SplitText.astro";
+import T from "../T.astro";
 import { social } from "../../data/links";
 
 // Figma: "Footer" (535:5229) — 1440 × 214
 const { email, linkedin, behance, github } = social;
+const year = new Date().getFullYear();
 ---
 
-<footer class="artboard h-[214px] overflow-hidden bg-sky" data-node-id="535:5229">
+<footer class="artboard h-[222px] overflow-hidden bg-sky max-lg:hidden" data-node-id="535:5229">
   <div class="absolute top-[59px] left-[321px] flex items-center gap-[212px] font-borscha text-[32px] leading-normal font-bold text-white">
-    <h2 class="m-0 w-[425px] shrink-0 text-[32px] font-bold"><SplitText text="Contáctame" step={35} /></h2>
-    <h2 class="m-0 w-[110px] shrink-0 text-[32px] font-bold"><SplitText text="Redes" delay={150} step={35} /></h2>
+    <h2 class="m-0 w-[425px] shrink-0 text-[32px] font-bold"><SplitText text="Contáctame" en="Contact me" step={35} /></h2>
+    <h2 class="m-0 w-[110px] shrink-0 text-[32px] font-bold"><SplitText text="Redes" en="Socials" delay={150} step={35} /></h2>
   </div>
 
   <div class="absolute top-[103px] left-[323px] flex items-center gap-[212px]">
@@ -36,5 +38,46 @@ const { email, linkedin, behance, github } = social;
         />
       </a>
     </div>
+  </div>
+
+  <!-- Cierre: derechos y crédito -->
+  <div class="absolute top-[176px] left-0 h-px w-[1440px] bg-white/70"></div>
+  <div class="absolute top-[177px] left-0 h-[45px] w-[1440px] bg-white/15"></div>
+  <div class="absolute top-[177px] left-[321px] flex h-[45px] w-[798px] items-center justify-between font-montserrat text-[13px] leading-normal text-white/90">
+    <p class="m-0">© {year} Nikol Salamanca. <T es="Todos los derechos reservados." en="All rights reserved." /></p>
+    <p class="m-0 font-semibold"><T es="Diseñado y desarrollado por Nikol" en="Designed & built by Nikol" /> <span aria-hidden="true">✦</span></p>
+  </div>
+</footer>
+
+<!-- Celular -->
+<footer class="bg-sky text-white lg:hidden">
+  <div class="mx-auto max-w-[620px] px-6 pt-10 pb-8">
+    <h2 class="m-0 font-borscha text-[28px] font-bold"><T es="Contáctame" en="Contact me" /></h2>
+    <a href={`mailto:${email}`} class="mt-2 flex items-center gap-2 font-montserrat text-[16px] font-semibold text-white no-underline break-all">
+      <img src="/assets/footer/mail.svg" alt="" class="h-[18px] w-[24px] shrink-0" />{email}
+    </a>
+    <h2 class="m-0 mt-7 font-borscha text-[28px] font-bold"><T es="Redes" en="Socials" /></h2>
+    <div class="mt-3 flex items-center gap-[22px]">
+      <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="block transition-[translate,scale,rotate] duration-300 ease-spring hover:-translate-y-1.5 hover:scale-115 hover:-rotate-6">
+        <img src="/assets/footer/linkedin.svg" alt="" class="block size-[37px]" />
+      </a>
+      <a href={behance} target="_blank" rel="noopener noreferrer" aria-label="Behance" class="block transition-[translate,scale,rotate] duration-300 ease-spring hover:-translate-y-1.5 hover:scale-115 hover:-rotate-6">
+        <img src="/assets/footer/behance.svg" alt="" class="block size-[37px]" />
+      </a>
+      <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="relative block size-[37px] transition-[translate,scale,rotate] duration-300 ease-spring hover:-translate-y-1.5 hover:scale-115 hover:-rotate-6">
+        <span class="absolute top-[5px] left-[3px] h-[25px] w-[30px] bg-white"></span>
+        <img src="/assets/footer/github-bg.svg" alt="" class="absolute inset-0 size-[37px]" />
+        <img
+          src="/assets/footer/github.svg"
+          alt=""
+          class="absolute top-[6px] left-[6px] h-[23.408px] w-[24px]"
+          style="mask: url('/assets/footer/github-mask.svg') no-repeat 0 0 / 24px 24px"
+        />
+      </a>
+    </div>
+  </div>
+  <div class="border-t border-white/70 bg-white/15 px-6 py-3 text-center font-montserrat text-[12px] leading-snug text-white/90">
+    <p class="m-0">© {year} Nikol Salamanca. <T es="Todos los derechos reservados." en="All rights reserved." /></p>
+    <p class="m-0 mt-1 font-semibold"><T es="Diseñado y desarrollado por Nikol" en="Designed & built by Nikol" /> <span aria-hidden="true">✦</span></p>
   </div>
 </footer>

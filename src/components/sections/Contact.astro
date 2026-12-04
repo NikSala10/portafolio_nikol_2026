@@ -1,11 +1,13 @@
 ---
 import SplitText from "../SplitText.astro";
+import T from "../T.astro";
 import { social } from "../../data/links";
 
 // Figma: "Let's work together." (513:1560) — 1440 × 859
 ---
 
-<section id="contacto" class="artboard h-[859px] overflow-hidden bg-paper" data-node-id="513:1560">
+<div id="contacto">
+<section class="artboard h-[859px] overflow-hidden bg-paper max-lg:hidden" data-node-id="513:1560">
   <!-- Capa_1: patrón de fondo -->
   <div class="absolute top-[-42px] left-[-161px] flex h-[3260.811px] w-[5775px] items-center justify-center">
     <img
@@ -46,10 +48,10 @@ import { social } from "../../data/links";
         class="cta-hit pointer-events-auto absolute top-[168.97px] left-[822px] max-w-none"
       />
       <h2 class="m-0 font-normal text-white">
-        <span data-reveal style="--d: 150ms" class="absolute top-[289px] left-[884px] w-[396px] font-montserrat text-[32px] leading-normal whitespace-nowrap">Transformemos ideas en</span>
-        <span data-reveal style="--d: 300ms" class="absolute top-[317px] left-[893px] w-[378px] font-nelphim text-[48px] leading-normal whitespace-nowrap">experiencias que</span>
+        <span data-reveal style="--d: 150ms" class="absolute top-[289px] left-[884px] w-[396px] font-montserrat text-[32px] leading-normal whitespace-nowrap"><T es="Transformemos ideas en" en="Let's turn ideas into" /></span>
+        <span data-reveal style="--d: 300ms" class="absolute top-[317px] left-[893px] w-[378px] font-nelphim text-[48px] leading-normal whitespace-nowrap"><T es="experiencias que" en="experiences that" /></span>
         <span class="cta-hit pointer-events-auto absolute top-[357px] left-[888px] w-[388px] font-borscha text-[80px] leading-normal font-bold whitespace-nowrap">
-          <SplitText text="conecten." delay={450} step={55} />
+          <SplitText text="conecten." en="connect." delay={450} step={55} />
         </span>
       </h2>
       <a
@@ -59,7 +61,7 @@ import { social } from "../../data/links";
         <span
           class="bg-[linear-gradient(white,white)] bg-[length:0%_3px] bg-bottom bg-no-repeat box-decoration-clone transition-[background-size] duration-500 ease-out-expo hover:bg-[length:100%_3px]"
         >
-          ¿Qué podemos construir juntos?
+          <T es="¿Qué podemos construir juntos?" en="What can we build together?" />
         </span>
       </a>
     </div>
@@ -83,6 +85,8 @@ import { social } from "../../data/links";
       <img
         src="/assets/contact/nikol.webp"
         alt="Nikol Salamanca sosteniendo una cámara y un portátil"
+        data-es-alt="Nikol Salamanca sosteniendo una cámara y un portátil"
+        data-en-alt="Nikol Salamanca holding a camera and a laptop"
         class="absolute top-[-51.99%] left-[-23.97%] h-[243.44%] w-[162.88%] max-w-none"
       />
     </div>
@@ -95,3 +99,42 @@ import { social } from "../../data/links";
     <img src="/assets/contact/flower.png" alt="" class="h-[360px] w-[356px] max-w-none shrink-0 rotate-[13.06deg] animate-spin-slow object-cover transition-[scale] duration-500 ease-spring hover:scale-110" />
   </div>
 </section>
+
+<!-- Celular -->
+<section class="relative overflow-hidden bg-paper px-5 pt-0 pb-14 lg:hidden" aria-labelledby="contact-m-title">
+  <div class="-mx-5 h-[34px] overflow-hidden bg-sky" aria-hidden="true">
+    <img src="/assets/contact/pattern-band.svg" alt="" class="h-[120px] w-full max-w-none object-cover opacity-60" />
+  </div>
+  <img src="/assets/contact/pattern.svg" alt="" class="pointer-events-none absolute top-0 left-0 h-full w-[260%] max-w-none object-cover opacity-30" />
+
+  <div class="relative mx-auto mt-14 max-w-[520px]" data-reveal="pop">
+    <img src="/assets/contact/card.svg" alt="" class="absolute inset-0 size-full max-w-none" />
+    <img src="/assets/shared/star-pin.png" alt="" class="absolute -top-10 right-2 w-[92px] max-w-none" />
+    <div class="relative px-7 pt-12 pb-9 text-center text-white">
+      <h2 id="contact-m-title" class="m-0 font-normal">
+        <span class="block font-montserrat text-[21px] leading-tight"><T es="Transformemos ideas en" en="Let's turn ideas into" /></span>
+        <span class="block font-nelphim text-[32px] leading-tight"><T es="experiencias que" en="experiences that" /></span>
+        <span class="block font-borscha text-[52px] leading-[1] font-bold"><T es="conecten." en="connect." /></span>
+      </h2>
+      <a href={`mailto:${social.email}`} class="mt-8 inline-block rounded-full bg-white px-6 py-[14px] font-montserrat text-[16px] font-bold text-[#8a5ecd] no-underline transition-transform duration-150 active:scale-[0.97]">
+        <T es="¿Qué podemos construir juntos?" en="What can we build together?" />
+      </a>
+    </div>
+  </div>
+
+  <div class="relative mx-auto mt-12 w-[88%] max-w-[380px]" data-reveal style="--d: 150ms">
+    <img src="/assets/shared/grid-paper.png" alt="" class="absolute -inset-4 size-[calc(100%+2rem)] max-w-none rotate-[8deg] object-cover" />
+    <div class="relative aspect-[597/710] overflow-hidden rotate-[-4deg] shadow-[0_20px_30px_-18px_rgba(0,40,90,0.45)]">
+      <img
+        src="/assets/contact/nikol.webp"
+        alt="Nikol Salamanca sosteniendo una cámara y un portátil"
+        data-es-alt="Nikol Salamanca sosteniendo una cámara y un portátil"
+        data-en-alt="Nikol Salamanca holding a camera and a laptop"
+        class="absolute top-[-51.99%] left-[-23.97%] h-[243.44%] w-[162.88%] max-w-none"
+      />
+    </div>
+    <img src="/assets/contact/flower.png" alt="" class="absolute -top-8 -right-6 w-[38%] max-w-none animate-spin-slow" />
+    <img src="/assets/shared/star-teal.png" alt="" class="absolute bottom-6 -left-5 w-[22%] max-w-none animate-float" />
+  </div>
+</section>
+</div>
